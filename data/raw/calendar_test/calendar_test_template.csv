@@ -1,0 +1,5 @@
+cell_type,cell_id,T_C,soc,days,capacity_Ah,dcir_mohm
+LG_M50,LG-01,45,0.9,0,4.95,22.1
+LG_M50,LG-01,45,0.9,14,4.89,22.6
+M65A,M65A-01,45,0.9,0,6.48,25.3
+M65A,M65A-01,45,0.9,14,6.37,26.0

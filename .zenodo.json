@@ -1,0 +1,38 @@
+{
+  "title": "Code and data for: Capacity gains versus carbon footprint in high-capacity 21700 cells: silicon-rich and anode-free routes",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Phan, Huy N.Q.",
+      "affiliation": "Center for Low-Temperature Plasma Sciences (cLPS), Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan; Department of Materials Science and Engineering, Feng Chia University, Taichung 40744, Taiwan",
+      "orcid": ""
+    },
+    {
+      "name": "Nguyen, Vi N.D.",
+      "affiliation": "Department of Chemical Engineering, Feng Chia University, Taichung 40744, Taiwan",
+      "orcid": ""
+    },
+    {
+      "name": "Nong, Ngo Van",
+      "affiliation": "Center for Low-Temperature Plasma Sciences (cLPS), Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan; Graduate School of Engineering, Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan",
+      "orcid": ""
+    },
+    {
+      "name": "Leu, Hoang-Jyh",
+      "affiliation": "Master's Program of Green Energy Science and Technology, Feng Chia University, Taichung 40744, Taiwan",
+      "orcid": ""
+    }
+  ],
+  "description": "<p>Model, input data, processed third-party data and result tables behind the paper “Capacity gains versus carbon footprint in high-capacity 21700 cells: silicon-rich and anode-free routes”. The archive regenerates every number printed in the paper (manuscript/generated/numbers.tex) and every main and supplementary figure with one command (<code>python run_all.py</code>, about 35 min on one CPU core).</p><p>Contents: the Python package lca21700 (cell design, life cycle inventory, ageing, use phase, second life, end of life), analysis scripts, YAML inputs with their sources, processed open datasets (Stroebl et al. 2024; Wildfeuer et al. 2023; Kirkaldy et al.; Kuzhiyil et al. 2025; CWA Taiwan hourly temperatures), GREET-derived material factors (non-commercial use, see LICENSE-DATA), results tables and tests.</p><p>Not included: figure files (regenerated), raw third-party datasets (downloaded with scripts/fetch_data.py, SHA-256 checked), GREET and EverBatt workbooks, datasheets and papers.</p>",
+  "keywords": [
+    "life cycle assessment",
+    "lithium-ion battery",
+    "21700",
+    "silicon anode",
+    "anode-free",
+    "calendar aging",
+    "second life"
+  ],
+  "license": "MIT",
+  "version": "1.0.0"
+}

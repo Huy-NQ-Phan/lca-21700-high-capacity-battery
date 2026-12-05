@@ -1,0 +1,28 @@
+# Characterisation factors
+gwp100_ar6:                        # IPCC AR6 WG1, Table 7.15 (kg CO2e per kg)
+  CO2: 1.0
+  CH4_fossil: 29.8
+  CH4_non_fossil: 27.0
+  N2O: 273.0
+  CO_oxidised_to_CO2: 1.571        # stoichiometric 44/28, used when CO is assumed fully oxidised
+ef31:                              # EF 3.1 (JRC EUR 31414); PM2.5 and water reported as inventory mass/volume
+  acidification_molHplus_per_kg:
+    # EF 3.0/3.1 accumulated exceedance, generic (location-unspecified) factors
+    # (Seppala et al. 2006; Posch et al. 2008; JRC EUR 31414, 2023). GREET reports SOx as SO2.
+    SO2: 1.31
+    NOx: 0.74
+    NH3: 3.02
+  particulate_matter_disease_incidence_per_kg:
+    PM2.5: null
+  water_use_m3_world_eq_per_m3: null
+  mineral_resource_kgSb_eq_per_kg:  # ADP ultimate reserves (CML, van Oers et al. 2002), as adopted in EF 3.x
+    Li: 1.15e-5                       # applied to element content of the cell (content-based indicator)
+    Ni: 6.53e-5
+    Co: 1.57e-5
+    Mn: 2.54e-6
+    Cu: 1.37e-3
+    Al: 1.09e-9
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."

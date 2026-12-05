@@ -1,0 +1,45 @@
+# Vehicle-range illustration, same pack (cell count), different cells.
+# Vehicle: Lucid Air Grand Touring (MY2026), 21700 cylindrical cells. Typed vehicle inputs only; cell values come from results.
+vehicle: Lucid Air Grand Touring (MY2026)
+pack_energy_kWh: 117          # Lucid Motors, Lucid Air Grand Touring technical specs
+                              # (lucidmotors.com/media/document/lucid-air-grand-touring-technical-specs-2025.pdf): "117 (22 module)"
+epa_range_mi: 512             # same source, EPA-estimated range on 19-in wheels
+km_per_mi: 1.609344           # definition of the international mile
+n_cells: 6600                 # ev-database.org, Lucid Air Grand Touring (MY25-26): 6600 cells, pack configuration 220s30p
+pack_configuration: 220s30p   # same source
+cells:                        # cell rows in results/aflmb/map.csv (Table 1 energy, Fig. 5a carbon per cell, Taiwan plant grid).
+                              # Carbon = cradle-to-gate carbon of the cells, including their share of non-cell pack materials.
+  Si-5.0: LG M50 (teardown)
+  Si-6.5: M65A (HE rules, base)
+  AF-6.5: AFLMB 6.5Ah | base_dualsalt
+reference_cell: Si-5.0
+
+# Fig. 5 (d), every 21700 cell on the capacity-carbon map in the same pack (n_cells, fixed consumption).
+fig5d:
+  map_cells:                  # results/aflmb/map.csv rows (HE rules; LG-rules variants are not plotted)
+    - {code: Si-5.0, row: "LG M50 (teardown)", route: Si}
+    - {code: Samsung 50E, row: "Samsung 50E (HE rules)", route: Si}
+    - {code: LG M58T, row: "LG M58T (HE rules)", route: Si}
+    - {code: Si-6.5, row: "M65A (HE rules, base)", route: Si}
+    - {code: AF-6.5, row: "AFLMB 6.5Ah | base_dualsalt", route: AF}
+    - {code: AF-max, row: "AFLMB max | base_dualsalt", route: AF}
+  nca_cell: {code: AF-6.5 (NCA), label: AFLMB-NCA, graphite: argonne2025, route: AF}   # results/aflmb/nca_variant.csv
+  sic_cell: {code: Si-6.5 (Si-C), design: "Si-C, same Si-material capacity", route: Si}   # # results/preliminary/fig3_sic_scenarios.csv
+  mc_columns:                 # results/aflmb/montecarlo.csv (per-kWh-capacity draws; same draws for all cells)
+    Si-5.0: c2g_LG M50 (teardown)
+    Samsung 50E: c2g_Samsung 50E (HE rules)
+    LG M58T: c2g_LG M58T (HE rules)
+    Si-6.5: c2g_M65A
+    AF-6.5: c2g_AFLMB_6.5Ah_base_dualsalt
+    AF-max: c2g_AFLMB_max_base_dualsalt
+  mc_energy_columns:          # AF energy varies per draw (electrolyte amount); Li-ion cells use their fixed datasheet energy
+    AF-6.5: energy_AFLMB_6.5Ah
+    AF-max: energy_AFLMB_max
+  virtual_si_x_siox: [0.0, 0.1, 0.2, 0.3, 0.4]   # parametric virtual cells (same set as the map isolines)
+  virtual_si_Q_Ah: [5.0, 7.0, 0.1]               # start, stop, step (map isoline grid)
+  reference_grid_step_km: 5
+
+# Sources of the externally sourced values in this file.
+citations:
+  lucid_air_specs: "Lucid Motors, Lucid Air Grand Touring technical specifications (lucidmotors.com/media/document/lucid-air-grand-touring-technical-specs-2025.pdf)."
+  ev_database: "ev-database.org, Lucid Air Grand Touring (MY25-26), pack configuration."

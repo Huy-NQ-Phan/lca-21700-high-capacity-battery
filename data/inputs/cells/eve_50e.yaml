@@ -1,0 +1,32 @@
+# EVE Energy INR21700/50E — extension cell (China)
+# Datasheet values via retailer copy of the EVE specification (18650batterystore.com).
+name: EVE INR21700/50E
+role: extension
+manufacturing_site: China
+datasheet:
+  capacity_Ah: 5.0
+  capacity_min_Ah: 4.85
+  energy_Wh: 18.25                 # 5.0 Ah x 3.65 V nominal
+  nominal_voltage_V: 3.65
+  charge_voltage_V: 4.2
+  discharge_cutoff_V: 2.5
+  mass_kg: 0.069                   # 68-69 g +/- 2 g (with tube)
+  diameter_mm: 21.15               # +/- 0.10, with tube
+  height_mm: 70.15
+chemistry:                         # ASSUMPTION: NMC811 + graphite/SiOx
+  cathode: NMC811
+  anode: graphite_SiOx
+  anode_SiOx_frac_of_AM_design: null
+design_rules:
+  q_cat_mAh_g: 205.0               # NMC811 at 4.2 V
+  t_cu_m: 6.0e-6
+  t_al_m: 10.0e-6
+  t_sep_m: 9.0e-6
+  porosity_pos: 0.20
+  porosity_neg: 0.22
+  am_vol_frac_pos: 0.76
+  am_vol_frac_neg: 0.72
+
+# Sources of the externally sourced values in this file.
+citations:
+  eve_50e_spec: "EVE Energy, INR21700/50E product specification (retailer copy, 18650batterystore.com)."

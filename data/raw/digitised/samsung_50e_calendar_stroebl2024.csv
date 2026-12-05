@@ -1,0 +1,17 @@
+# Source: Stroebl et al. (2024), Sci. Data 11, 1020, doi:10.1038/s41597-024-03859-z, Fig. 9a,e: Samsung INR21700-50E calendar capacity (data licence CC BY 4.0).
+# Digitised by the authors (WebPlotDigitizer); values carry the uncertainty of reading a published figure.
+stage,T_C,soc,days,q_rel,cell,source
+1,45,0.05,295,0.995,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,45,0.2,295,0.982,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,45,0.5,295,0.955,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,45,0.8,295,0.932,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,45,1.0,295,0.925,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,23,0.05,275,0.999,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,23,0.5,275,0.985,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+1,23,1.0,275,0.973,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,45,0.65,400,0.937,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,45,0.9,400,0.93,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,23,0.2,310,0.993,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,23,0.65,400,0.967,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,23,0.8,400,0.965,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"
+2,23,0.9,400,0.962,Samsung INR21700-50E,"Stroebl et al. 2024 Sci Data Fig 9a,e (digitised; SOC assigned by curve order)"

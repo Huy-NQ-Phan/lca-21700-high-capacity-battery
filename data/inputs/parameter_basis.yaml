@@ -1,0 +1,76 @@
+# Basis of every sampled range (Table S-mc) and every one-at-a-time stress scenario
+# (Tables S-stresscap, S-stressdel).
+# data   = both ends (or the scenario value) come from measured data, a fit or a cited source
+# author = at least one end (or the scenario value) is set by the authors (judgement, round number, rule)
+# Sources are in the yaml comments of each input (preliminary_assumptions.yaml, aflmb.yaml, run_montecarlo.py RANGES).
+mc_inputs:
+  manuf_kWh_per_kWh: data            # Degen 2023 (2022 plant) to older factory data
+  grid_taiwan: data                  # 2025 intensity to Tseng 2025
+  ea_cal_J_mol: data                 # LG M50 fit to Sony VTC5A (Wildfeuer 2023)
+  checkup_bias: data                 # 2 sigma of the Stroebl 50E / Wildfeuer VTC5A fits
+  m65a_extra_calendar: author        # informed by the Samsung 50E cross-check, ends set by the authors
+  m65a_k_cyc: author                 # rule: LG M50 measured value to 1.3 x the M65A datasheet fit
+  dod_exponent: author
+  mean_soc_parked: author
+  m65a_siox_frac: author             # around the fixed value 0.183
+  repurposing_kgCO2e_per_kWh: author # no cell-level inventory
+  lg_siox_share: data                # Chen 2020 electrochemistry to LG M50T (Kuzhiyil 2025)
+  second_life_end_soh: data          # UK OPSS 2023
+  second_life_efc_per_year: author   # sparse cycling to one cycle per day
+  eol_soh_first_life: data           # Patel 2024, UK OPSS 2023
+  electrolyte_g_per_Ah: data
+  anode_line_share: author           # low end from Degen 2023, high end 20 % set by the authors
+  proxy_electrolyte_lci_factor: author
+stress_scenarios:
+  "Graphite: GREET 2024 factor": data
+  "NiSO4 -50 %": author
+  "30 % recycled CAM": author
+  "Manufacturing 20 kWh/kWh (Si-5.0)": data
+  "Manufacturing 50 kWh/kWh (Si-5.0)": data
+  "Flat 30 kWh/kWh for every Li-ion cell": author       # pre-revision model as sensitivity
+  "Dry room -60 C (AF only)": data
+  "Taiwan grid 2035, policy": data
+  "Taiwan grid 2035, delayed": data
+  "Plant in Korea": data
+  "Plant in China": data
+  "Si-6.5 SiOx 12 %": author
+  "Si-6.5 SiOx 25 %": author
+  "AF-6.5 literature cathode loading 18.45 mg/cm2": data
+  "AF-6.5 electrolyte 1.3 g/Ah": data
+  "AF-6.5 electrolyte 1.54 g/Ah": data
+  "AF-6.5 (NCA) instead of AF-6.5": author
+  "No check-up correction, cycle fade refitted (pre-correction model)": data   # label
+  "Si-6.5 LG-like cycle ageing (LG measured k_cyc)": data
+  "Si-6.5 LG-like calendar ageing": data
+  "Model horizon 25 yr (base 20 yr)": author
+  "Si-5.0 at its own Chinese plant": data
+  "Si-5.0 reference as M50T (3.3 % SiOx, 2 vol% Si)": data   # Kuzhiyil 2025 (was "Si-5.0 reference 2 wt% Si (old)", author)
+  "Interpolated Bischof table (old)": data
+  "Si-5.0 SiOx 10 % (EDS), design and aging": data
+  "Second-life throughput (EFC/yr) = 150 (base 300)": author
+  "End-of-first-life SoH = 0.75 (base 0.7)": data
+  "End-of-first-life SoH = 0.8 (base 0.7)": data
+  "Flat 30 kWh/kWh manufacturing energy": author
+  "Linear Si scaling of calendar fade": author           # functional form chosen by the authors
+  "Calendar Ea 30 kJ/mol": data                          # Wildfeuer 2023 VTC5A fits
+  "Calendar Ea 50 kJ/mol": data                          # Schmalstieg 2014 (route_checks.yaml)
+  "Check-up correction 0.74 on k_cal only (cycle fade as base)": data   # VTC5A-only fit, upper 2 sigma
+  "No check-up correction on k_cal only (cycle fade as base)": data       # k_cal as fitted;  label
+  "Si-6.5 with NMC811 instead of NCA": author
+  "Aging knee at SoH 0.80, fade x2 after onset": author
+  "Aging knee at SoH 0.80, fade x3 after onset": author
+  "Aging knee at SoH 0.75, fade x2 after onset": author
+  "Aging knee at SoH 0.75, fade x3 after onset": author
+  "Mass closure: gap assigned to passive parts": author   # sensitivity
+  "Modeled mass, no closure": author              # sensitivity
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  chen2020: "Chen et al. (2020). Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models. Journal of The Electrochemical Society 167, 080534. doi:10.1149/1945-7111/ab9050"
+  degen2023: "Degen et al. (2023). Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells. Nature Energy 8, 1284-1295. doi:10.1038/s41560-023-01355-z"
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  kuzhiyil2025: "Kuzhiyil et al. (2025). Lithium-ion battery degradation modelling using universal differential equations: Development of a cost-effective parameterisation methodology. Applied Energy 382, 125221. doi:10.1016/j.apenergy.2024.125221"
+  patel2024: "Patel et al. (2024). Lithium-ion battery second life: pathways, challenges and outlook. Frontiers in Chemistry 12, 1358417. doi:10.3389/fchem.2024.1358417"
+  schmalstieg2014: "Schmalstieg et al. (2014). A holistic aging model for Li(NiMnCo)O$_2$ based 18650 lithium-ion batteries. Journal of Power Sources 257, 325-334. doi:10.1016/j.jpowsour.2014.02.012"
+  tseng2025: "Tseng et al. (2025). Costs and carbon: Evaluating the tradeoffs in Taiwan's shift toward electric vehicles. International Journal of Sustainable Transportation 19, 363-374. doi:10.1080/15568318.2025.2490488"
+  wildfeuer2023: "Wildfeuer et al. (2023). Experimental degradation study of a commercial lithium-ion battery. Journal of Power Sources 560, 232498. doi:10.1016/j.jpowsour.2022.232498"

@@ -1,0 +1,18 @@
+case,cell,kWh_per_kWh,reference_level
+LG M50 (teardown): area/mass + per-cell (base),LG M50 (teardown),30.00000018792111,30.0
+Samsung 50E (HE rules): area/mass + per-cell (base),Samsung 50E (HE rules),33.22882539481609,30.0
+Samsung 50E (LG rules): area/mass + per-cell (base),Samsung 50E (LG rules),31.73252449029922,30.0
+LG M58T (HE rules): area/mass + per-cell (base),LG M58T (HE rules),28.558314667014283,30.0
+LG M58T (LG rules): area/mass + per-cell (base),LG M58T (LG rules),27.962038109162048,30.0
+"M65A (HE rules, base): area/mass + per-cell (base)","M65A (HE rules, base)",24.2164200340604,30.0
+M65A (LG rules): area/mass + per-cell (base),M65A (LG rules),23.972984038661547,30.0
+AFLMB 6.5Ah: area/mass + per-cell (base),AFLMB 6.5Ah,19.391545218358633,30.0
+"AFLMB 6.5Ah: low (level 20, line share 0.20)",AFLMB 6.5Ah,12.639481430333555,20.0
+"AFLMB 6.5Ah: high (level 50, line share 0.138)",AFLMB 6.5Ah,33.19418158281095,50.0
+AFLMB 6.5Ah: base + dry room -60 C,AFLMB 6.5Ah,23.382978289224777,30.0
+AFLMB 6.5Ah: flat (pre-X3): 30 x (1 - 0.172),AFLMB 6.5Ah,24.840000000000003,24.840000000000003
+AFLMB max: area/mass + per-cell (base),AFLMB max,19.134820369773035,30.0
+"AFLMB max: low (level 20, line share 0.20)",AFLMB max,12.482941888513068,20.0
+"AFLMB max: high (level 50, line share 0.138)",AFLMB max,32.721953964985815,50.0
+AFLMB max: base + dry room -60 C,AFLMB max,23.05540364401122,30.0
+AFLMB max: flat (pre-X3): 30 x (1 - 0.172),AFLMB max,24.840000000000003,24.840000000000003

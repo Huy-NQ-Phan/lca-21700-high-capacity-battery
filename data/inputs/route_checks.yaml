@@ -1,0 +1,40 @@
+# Inputs of the new base choices and sensitivities.
+# Fixed before results (scripts/run_route_checks.py, scripts/run_preliminary.py, scripts/run_scenario_matrix.py).
+ageing:
+  # B9: Ea from the literature (deterministic, no k_cyc refit, as the Ea = 30 kJ/mol case of).
+  # 30 kJ/mol: upper end of the Sony VTC5A fits (Wildfeuer et al. 2023: 23.6-29.9 kJ/mol; already the MC upper bound).
+  # 50 kJ/mol: SOURCE Schmalstieg et al. 2014, J. Power Sources 257:325 (doi 10.1016/j.jpowsour.2014.02.012), NMC/graphite
+  # 18650 holistic aging model, calendar term exp(-6976 K / T) -> 58 kJ/mol; 50 kJ/mol taken as a round value below it
+  # (TO VERIFY against the paper before citing the 58).
+  ea_cal_J_mol: [30000, 50000]
+  # B9: check-up correction of k_cal outside the MC range U(0.85, 0.90): 0.74 = 1 / upper 2-sigma inflation of the
+  # VTC5A-only fit (1.355, results/checkup_bias/calibration_bias.csv); 1.0 = no correction (k_cal as fitted).
+  checkup_bias_wide: [0.74, 1.0]
+anode_free:
+  rest_loss_pct_per_yr: {base: 2.0, optimistic: 0.0, pessimistic: 5.0}   # plan A4
+  surface:                            # B1: Fig. 4e map
+    ce_min: 0.9950
+    ce_max: 0.99995
+    ce_step: 0.00005
+    rest_loss_max_pct_per_yr: 5.0
+    rest_loss_step_pct_per_yr: 0.25
+  high_use:                           # B2: second duty profile
+    efc_per_year: 365                 # one full equivalent cycle per day (ride-hailing / taxi-like use); the vehicle
+                                      # mileage follows from the same pack and consumption (annual_km scaled)
+  plated_li_volume_factor: [1.0, 1.5, 2.0]   # B4: plated Li volume / dense Li volume
+  ce_best_carbonate: 0.9989           # B6: today's best published carbonate-electrolyte CE 
+first_life_mc:                        # B8: AF-6.5 first-life-only MC on the main-MC draws (Si values from
+  seed_af: 11                         # fig7_montecarlo_no_second_life.csv); AF-specific inputs drawn from aflmb.yaml
+                                      # monte_carlo ranges with this seed; rest loss at its base value
+mass_closure_reference:               # Fig. S1 reference lines
+  siox_grid: {min: 0.10, max: 0.26, step: 0.005}
+  datasheet_max_g: from cells/molicel_m65a.yaml datasheet.mass_kg   # 74.5 g, Molicel M65A datasheet (maximum)
+  batemo_measured_g: 75.6             # SOURCE: Batemo cell data for the Molicel INR-21700-M65A (measured mass), value as given
+                                      # in the Batemo Cell Explorer (citation key batemo_m65a)
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  batemo_m65a: "Batemo GmbH (2026). Molicel INR-21700-M65A(A) - Batemo Cell Explorer. https://www.batemo.com/products/batemo-cell-explorer/molicel-inr-21700-m65aa/."
+  molicel_m65a: "E-One Moli Energy Corp. (2025). Product Data Sheet, Model INR-21700-M65A, Version 0.1. https://www.molicel.com/inr-21700-m65a/."
+  schmalstieg2014: "Schmalstieg et al. (2014). A holistic aging model for Li(NiMnCo)O$_2$ based 18650 lithium-ion batteries. Journal of Power Sources 257, 325-334. doi:10.1016/j.jpowsour.2014.02.012"
+  wildfeuer2023: "Wildfeuer et al. (2023). Experimental degradation study of a commercial lithium-ion battery. Journal of Power Sources 560, 232498. doi:10.1016/j.jpowsour.2022.232498"

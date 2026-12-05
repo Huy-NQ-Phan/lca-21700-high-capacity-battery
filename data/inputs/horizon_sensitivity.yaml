@@ -1,0 +1,4 @@
+# Model-horizon sensitivity. The base horizon stays
+# preliminary_assumptions.yaml use_phase.vehicle_life_years (20 yr). One case with a longer horizon; the second-life
+# cap (second_life.max_years) is unchanged. Per kWh delivered results only (per kWh capacity does not depend on it).
+vehicle_life_years: 25

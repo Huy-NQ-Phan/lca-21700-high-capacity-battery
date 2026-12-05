@@ -1,0 +1,65 @@
+precursor:
+  NMC622:
+    Nickel Sulfate (NiSO4): 1.00915137814103
+    Cobalt Sulfate (CoSO4): 0.336905486479437
+    Manganese Sulfate (MnSO4): 0.328232327623685
+    Sodium Hydroxide (NaOH): 0.889536
+    Ammonium Hydroxide (NH4OH): 0.123529411764706
+  NMC811:
+    Nickel Sulfate (NiSO4): 1.340421615651967
+    Cobalt Sulfate (CoSO4): 0.167812557520112
+    Manganese Sulfate (MnSO4): 0.163492458774998
+    Sodium Hydroxide (NaOH): 0.889536
+    Ammonium Hydroxide (NH4OH): 0.123529411764706
+  NCA:
+    Ammonia (NH3): 0.37
+    Nickel Sulfate (NiSO4): 1.36
+    Cobalt Sulfate (CoSO4): 0.26
+    Sodium Hydroxide (NaOH): 0.88
+    Aluminum sulfate (Al2(SO4)3): 0.09
+  NMC95:
+    Nickel Sulfate (NiSO4): 1.587
+    Cobalt Sulfate (CoSO4): 0.042
+    Manganese Sulfate (MnSO4): 0.041
+    Sodium Hydroxide (NaOH): 0.889536
+    Ammonium Hydroxide (NH4OH): 0.123529411764706
+cathode:
+  NMC622:
+    Ni0.6Co0.2Mn0.2(OH)2: 0.949240673489601
+    Lithium Carbonate (Li2CO3): 0.381159210960713
+    NMP: 0.007
+  NMC811:
+    Ni0.8Co0.1Mn0.1(OH)2: 0.94942382220212
+    Lithium Hydoxide (LiOH): 0.246199076881958
+    NMP: 0.007
+  NCA:
+    Ni0.8Co0.15Al0.05(OH)2: 0.95
+    Lithium Hydoxide (LiOH): 0.25
+    Oxygen (O2): 0.04
+    NMP: 0.007
+  NMC95:
+    Ni0.95Co0.025Mn0.025(OH)2: 0.95
+    Lithium Hydoxide (LiOH): 0.246
+    NMP: 0.007
+process_energy:
+  NMC622:
+    cathode_energy_MJ_per_kg: 25.201757965852995
+    precursor_energy_MJ_per_kg: 44.91246152445246
+  NMC811:
+    cathode_energy_MJ_per_kg: 28.802009103831978
+    precursor_energy_MJ_per_kg: 44.91246152445246
+  NCA:
+    cathode_energy_MJ_per_kg: 28.802009103831978
+    precursor_energy_MJ_per_kg: 44.91246152445246
+  NMC95:
+    cathode_energy_MJ_per_kg: 44.91246152445246
+    precursor_energy_MJ_per_kg: 28.802009103831978
+_meta:
+  source: R&D GREET Battery Module 2024 (Battery_Sum 9.1/9.2, LCI sheet)
+  units: 'recipes: mass input per mass product; energy: MJ per kg product'
+  note: Energy carrier split for cathode/precursor production not given here; assumed
+    natural gas unless overridden in scenarios.yaml.
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."

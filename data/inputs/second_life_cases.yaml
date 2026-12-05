@@ -1,0 +1,37 @@
+# One-at-a-time sensitivity cases; analysis only, the base is unchanged.
+# path = key in preliminary_assumptions.yaml (overridden one at a time); values = cases evaluated.
+oat:
+  - {label: second-life end SoH, path: second_life.end_soh, values: [0.50, 0.60, 0.65]}
+  - {label: second-life throughput (EFC/yr), path: second_life.efc_per_year, values: [150, 365]}
+  - {label: second-life cap (yr), path: second_life.max_years, values: [5, 15]}
+  - {label: second-life temperature (C), path: second_life.temp_C, values: [25, 35]}
+  - {label: second-life mean SoC, path: second_life.mean_soc, values: [0.3, 0.7]}
+  - {label: second-life DoD, path: second_life.dod, values: [0.6, 1.0]}
+  - {label: calendar share of first-life loss, path: second_life.calendar_share_of_first_life_loss, values: [0.3, 0.7]}
+  - {label: end-of-first-life SoH, path: ageing.eol_soh_first_life, values: [0.75, 0.80]}
+af_gate_eol_soh_first_life: [0.75, 0.80]   # AF-6.5 CE gate vs Si-5.0 (carbonate, base design), with the base 0.70 for reference
+
+# proposed uniform MC ranges for the second life (applied on a COPY of the main MC). Adopted in the base MC by
+# (preliminary_assumptions.yaml monte_carlo); kept here only for scripts/run_second_life_cases_mc.py.
+# Drawn from a separate random stream (seed_r2) so every other draw stays identical to the base MC.
+mc_seed_r2: 3
+mc_ranges:
+  second_life.end_soh: [0.50, 0.60]            # final end of life 50-60 % SoH (UK OPSS 2023, safety of second-life batteries in BESS)
+  second_life.efc_per_year: [150, 365]         # ASSUMPTION: upper = one full cycle per day (daily PV / arbitrage duty);
+                                               # lower = lighter, non-daily duty; base 300 (Moy et al. 2024). No single literature value.
+  ageing.eol_soh_first_life: [0.70, 0.80]      # repurposing-start rule: EV end of first life at 70-80 % SoH
+                                               # (Patel et al. 2024, Front. Chem. 12:1358417, review; OPSS 2023: 75-80 %)
+flip_scan_end_soh_step: 0.005             # scan of the second-life end SoH from the base up to the higher first-life end SoH (where the sign flips)
+
+# R1 cases added to the scenario matrix (group "ageing (per kWh delivered)") when they move the
+# Si-6.5/Si-5.0 ratio by at least matrix_min_ratio_change; all cases are in results/second_life_cases/r1_oat.csv.
+matrix_min_ratio_change: 0.01
+matrix_cases:
+  - {label: second-life end SoH, values: [0.50, 0.60, 0.65]}
+  - {label: second-life throughput (EFC/yr), values: [150, 365]}
+  - {label: end-of-first-life SoH, values: [0.75, 0.80]}
+  - {label: calendar share of first-life loss, values: [0.3, 0.7]}
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  patel2024: "Patel et al. (2024). Lithium-ion battery second life: pathways, challenges and outlook. Frontiers in Chemistry 12, 1358417. doi:10.3389/fchem.2024.1358417"

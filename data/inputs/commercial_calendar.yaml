@@ -1,0 +1,20 @@
+# Commercial-cell calendar range vs the bias-corrected LG model (scripts/run_commercial_calendar_range.py) and the
+# cross-cell validation band of Fig. S2 (c).
+filter:                         # conditions kept from the 50E control cells and VTC5A group D (begin and end only)
+  t_min_C: 20                   # all-T range (SI): T >= 20 C
+  soc_min: 0.5
+main_T_window_C:                # main range = calibration range of the LG M50 model
+  t_min: 20
+  t_max: 45
+validation_band_rel: 0.25       # Fig. S2 (c): +/- 25 % band around the 1:1 line (model vs measured loss); read by figS2.py
+# symmetric commercial case. The 50E/model ratio is divided by the M50T
+# validation ratio (measured / model of the LG calendar model on the WMG M50T data, same check-up basis), so that the
+# commercial cell is compared with the model the same way the model's own reference cell is. Values read from
+# results/checkup_bias/wmg_validation_bias.csv, fit "50E only": base = median WMG CU/yr row (0.80), MC = U(min, max) over
+# the min/max CU/yr rows (0.75-0.88).
+validation_ratio:
+  file: results/checkup_bias/wmg_validation_bias.csv
+  fit: "50E only (3 vs 3 cells per condition)"
+  column: geo_mean_ratio_data_over_model_soc_ge_0.3
+  base_case: "model x I_WMG/I_cal (median WMG CU/yr)"
+  mc_seed: 23

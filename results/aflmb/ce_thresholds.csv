@@ -1,0 +1,23 @@
+criterion,reference_first_life_yr,reference_first_life_efc,calendar_loss_pct_per_yr,variant,electrolyte_case,ce_required,reference_g_per_kWh_del,note
+same first-life EFC as M65A,14.978082191780821,583.889816696347,0.0,any,any,0.9993893265189935,,
+same first-life EFC as M65A,14.978082191780821,583.889816696347,2.0,any,any,0.9999992490841707,,
+same first-life EFC as M65A,14.978082191780821,583.889816696347,5.0,any,any,,,
+same first-life EFC as LG M50,19.997260273972604,779.5521807328766,0.0,any,any,0.9995425664003262,,
+same first-life EFC as LG M50,19.997260273972604,779.5521807328766,2.0,any,any,,,
+same first-life EFC as LG M50,19.997260273972604,779.5521807328766,5.0,any,any,,,
+same g CO2e/kWh delivered as LG M50,,,0.0,6.5Ah,base_dualsalt,0.9994790742208717,72.85767158053285,
+same g CO2e/kWh delivered as LG M50,,,2.0,6.5Ah,base_dualsalt,0.9998312850301043,72.85767158053285,
+same g CO2e/kWh delivered as LG M50,,,5.0,6.5Ah,base_dualsalt,,72.85767158053285,
+same g CO2e/kWh delivered as M65A,,,0.0,6.5Ah,base_dualsalt,0.9992500357476004,100.38528310124443,
+same g CO2e/kWh delivered as M65A,,,2.0,6.5Ah,base_dualsalt,0.9996465491567507,100.38528310124443,
+same g CO2e/kWh delivered as M65A,,,5.0,6.5Ah,base_dualsalt,0.9999426090455745,100.38528310124443,
+same g CO2e/kWh delivered as LG M50,,,0.0,max,base_dualsalt,0.999477266511767,72.85767158053285,
+same g CO2e/kWh delivered as LG M50,,,2.0,max,base_dualsalt,0.999830016186324,72.85767158053285,
+same g CO2e/kWh delivered as LG M50,,,5.0,max,base_dualsalt,,72.85767158053285,
+same g CO2e/kWh delivered as M65A,,,0.0,max,base_dualsalt,0.9992476188313324,100.38528310124443,
+same g CO2e/kWh delivered as M65A,,,2.0,max,base_dualsalt,0.9996445575187136,100.38528310124443,
+same g CO2e/kWh delivered as M65A,,,5.0,max,base_dualsalt,0.9999412106065211,100.38528310124443,
+literature marker vistec25 (implied mean CE = retention^(1/N)),,,,,,0.992589475966305,,"18650, 0.5C/1C, 25 C"
+literature marker chemsci26 (implied mean CE = retention^(1/N)),,,,,,0.9955470727844663,,"18650, C/2 CCCV / 1C, 40 vol% TTE, 25 C"
+literature marker weber19 (implied mean CE = retention^(1/N)),,,,,,0.9975236983136784,,"pouch, 1.2 MPa, 40 C, 3.6-4.5 V"
+literature marker louli20 (implied mean CE = retention^(1/N)),,,,,,0.9988849044250706,,"pouch, optimised dual salt, 40 C"

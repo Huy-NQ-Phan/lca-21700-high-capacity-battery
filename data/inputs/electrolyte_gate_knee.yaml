@@ -1,0 +1,20 @@
+# Electrolyte-dependent CE gate for AF-6.5 and an aging-knee sensitivity for the Li-ion cells.
+# Fixed before results (scripts/run_electrolyte_gate_knee.py, scripts/run_preliminary.py, scripts/run_scenario_matrix.py).
+electrolyte_gate:
+  # cases = rows of results/aflmb/lhce_cases.csv (variant 6.5Ah); no new inventory data
+  cases:
+    carbonate: {label: "Carbonate dual-salt (base)", electrolyte: "carbonate (base)", tte_level: null}
+    lhce_abated: {label: "LHCE 2:4:4, HFC-23 abated", electrolyte: "LHCE 2:4:4", tte_level: abated}
+    lhce_unabated: {label: "LHCE 2:4:4, unabated", electrolyte: "LHCE 2:4:4", tte_level: base}
+  rest_loss_pct_per_yr: [0.0, 2.0]
+  rest_loss_mc_pct_per_yr: 2.0
+  # published LHCE full cells usable for R^(1/N): only cells already in Table S6 / the bibliography
+  published_lhce_cells: [chemsci26]     # Joraleechanchai et al. 2026 (Chem. Sci.), 1.2 M LiPF6 in FEC:DEC:TTE 2:4:4
+                                        # cao2021 is a review (no own full-cell retention with N) -> not usable
+ageing_knee:                            # Y2: after SoH first reaches `onset`, total fade rate x `factor` (also in second life)
+  onset_soh: [0.80, 0.75]
+  factor: [2.0, 3.0]
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  joraleechanchai2026: "Joraleechanchai et al. (2026). Solvation-driven interphase engineering and mechanical failure pathways in large-scale anode-free lithium metal batteries. Chemical Science 17, 8453-8471. doi:10.1039/d6sc00025h"

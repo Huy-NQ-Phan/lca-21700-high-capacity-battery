@@ -1,0 +1,8 @@
+dataset,group,n_conditions,cu_per_year,inflation_median,inflation_min,inflation_max,loss_per_cu_pct_median,beta_per_cu_per_year,beta_se,intercept_a
+Stroebl 2024 Samsung 50E,RPT vs ET/AT-only,14,5.963714202175374,1.3753958120393261,1.16192061054967,1.7197456838235732,0.13398579012897227,,,
+Wildfeuer 2023 VTC5A,B,7,8.696428571428571,1.766024318893021,1.6098102819432383,2.9387949350739064,0.5100197936890738,,,
+Wildfeuer 2023 VTC5A,C,7,4.348214285714286,1.5428383225114706,1.427986180415983,2.2018037935590704,0.7670351275082032,,,
+"fit through origin, pooled (VTC5A B+C and 50E): inflation = 1 + beta x CU/yr",fit,28,,,,,,0.09940070633559439,0.010855277395246185,
+"fit through origin, VTC5A only (B+C): inflation = 1 + beta x CU/yr",fit,14,,,,,,0.12661712633886413,0.016156018002686644,
+"fit through origin, 50E only (3 vs 3 cells per condition): inflation = 1 + beta x CU/yr",fit,14,,,,,,0.06374590185385486,0.007139851610336478,
+VTC5A B-C marginal slope: inflation = a + b x CU/yr (median over pairs),fit,7,,,,,,0.051328196293087554,,1.3196523261299202

@@ -1,0 +1,7 @@
+rest_loss_case,rest_loss_pct_per_yr,reference,ce_gate_exponential,ce_gate_linear,diff_ppm,N_definition
+optimistic,0.0,Si-5.0,0.9994790742208631,0.9995936308307458,114.55660988268778,equivalent full cycles since the start of life (delivered energy / capacity)
+optimistic,0.0,Si-6.5,0.9992500357475941,0.9994152995459987,165.26379840464676,equivalent full cycles since the start of life (delivered energy / capacity)
+base,2.0,Si-5.0,0.999831285030103,0.9998829093899817,51.62435987871028,equivalent full cycles since the start of life (delivered energy / capacity)
+base,2.0,Si-6.5,0.999646549156747,0.9997430556799181,96.50652317105823,equivalent full cycles since the start of life (delivered energy / capacity)
+pessimistic,5.0,Si-5.0,,,,equivalent full cycles since the start of life (delivered energy / capacity)
+pessimistic,5.0,Si-6.5,0.9999426090455709,0.9999625522256729,19.943180102011127,equivalent full cycles since the start of life (delivered energy / capacity)

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below and cite the paper."
+title: "Code and data for: Capacity gains versus carbon footprint in high-capacity 21700 cells: silicon-rich and anode-free routes"
+version: 1.0.0
+license: MIT
+# doi: filled after first Zenodo release (concept DOI of the Zenodo record)
+authors:
+  - family-names: "Phan"
+    given-names: "Huy N.Q."
+    affiliation: "Center for Low-Temperature Plasma Sciences (cLPS), Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan; Department of Materials Science and Engineering, Feng Chia University, Taichung 40744, Taiwan"
+  - family-names: "Nguyen"
+    given-names: "Vi N.D."
+    affiliation: "Department of Chemical Engineering, Feng Chia University, Taichung 40744, Taiwan"
+  - family-names: "Nong"
+    given-names: "Ngo Van"
+    affiliation: "Center for Low-Temperature Plasma Sciences (cLPS), Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan; Graduate School of Engineering, Nagoya University, Furo-cho, Chikusa-ku, Nagoya 464-8601, Japan"
+  - family-names: "Leu"
+    given-names: "Hoang-Jyh"
+    affiliation: "Master's Program of Green Energy Science and Technology, Feng Chia University, Taichung 40744, Taiwan"
+keywords:
+  - "life cycle assessment"
+  - "lithium-ion battery"
+  - "21700"
+  - "silicon anode"
+  - "anode-free"
+  - "calendar aging"
+  - "second life"

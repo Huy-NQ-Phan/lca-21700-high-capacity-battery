@@ -1,0 +1,55 @@
+# Molicel INR-21700-M65A — main study cell
+# Datasheet: Molicel Product Data Sheet INR-21700-M65A, Version 0.1, 2025/08/05.
+name: Molicel INR-21700-M65A
+role: main
+manufacturing_site: Tainan, Taiwan
+datasheet:
+  capacity_Ah: 6.5                 # typical; minimum 6.4 Ah
+  capacity_min_Ah: 6.4
+  energy_Wh: 23.4                  # typical; minimum 23.0 Wh
+  nominal_voltage_V: 3.6
+  charge_voltage_V: 4.2
+  discharge_cutoff_V: 2.5
+  standard_charge_A: 6.5
+  continuous_discharge_A: 26.0     # surface 90 C cut-off
+  mass_kg: 0.0745                  # max
+  diameter_mm: 21.70               # max
+  height_mm: 71.00                 # max
+  energy_density_Wh_per_kg: 322
+  energy_density_Wh_per_L: 943
+  ac_impedance_30soc_mohm_max: 14.5
+  dc_impedance_50soc_mohm_max: 25.0
+  surface_temp_by_current:         # discharge to 2.5 V, 23 C ambient (datasheet table)
+    current_A: [1.30, 3.25, 6.50, 13.0, 19.5, 26.0]
+    max_temp_C: [27.9, 32.7, 41.0, 51.5, 58.4, 76.6]
+  cycle_test: "CC-CV 3.25 A/4.2 V charge, 6.5 A discharge to 2.5 V, 23 C; measured to ~380 cycles, predicted to 1000 (~78 %)"
+  formation_note: "R&D slide (leaked): charge 7454 mAh, discharge ~6520 mAh -> first-cycle efficiency ~87 % (hint of significant Si)"
+chemistry:                         # ASSUMPTIONS — see docs/study_design.md section 10
+  cathode: NCA                     # sister cell P50B is polycrystalline NCA (Houmadi et al.)
+  anode: graphite_SiOx
+  siox_share_anode_am_fixed: 0.183  # SiOx share of anode AM FIXED at the earlier
+                                   # mass-closure value (cell_registry.yaml). With the fixed cathode coating (design_rules
+                                   # t_pos_m) and the S1 electrode model the datasheet mass (74.5 g) cannot be closed at any
+                                   # SiOx share (model cell 71.0-71.6 g); the gap is reported, not assigned.
+design_rules:                      # v3 high-energy rules for the inverse design (replace LG M50 rules)
+  # With LG M50 rules the extra active material only fits with ~0.3 g Cu foil and >400 um coatings,
+  # which is not a real cell. High-energy 21700 cells use thinner foils/separators and denser
+  # electrodes. All values ASSUMPTION within ranges reported for 2023-2025 high-energy cylindrical cells.
+  t_pos_m: 101.70e-6               # cathode coating per side FIXED at the earlier inferred value (layer_stack.csv,
+                                   # M65A 101.70 um); the electrode area follows from the capacity, the stack must fit the can
+  q_cat_mAh_g: 210.0               # high-Ni NCA (Ni >= 0.88) at 4.2 V, ~205-215 mAh/g
+  t_cu_m: 6.0e-6
+  t_al_m: 10.0e-6
+  t_sep_m: 9.0e-6
+  porosity_pos: 0.20
+  porosity_neg: 0.22
+  am_vol_frac_pos: 0.76
+  am_vol_frac_neg: 0.72
+measured_mass_kg: 0.0756           # measured cell mass, Batemo cell data for the INR-21700-M65A
+                                   # (bib: batemo_m65a; same value as route_checks.yaml mass_closure_reference); the base closes
+                                   # the model cell to this mass (preliminary_assumptions.yaml mass_closure)
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  batemo_m65a: "Batemo GmbH (2026). Molicel INR-21700-M65A(A) - Batemo Cell Explorer. https://www.batemo.com/products/batemo-cell-explorer/molicel-inr-21700-m65aa/."
+  molicel_m65a: "E-One Moli Energy Corp. (2025). Product Data Sheet, Model INR-21700-M65A, Version 0.1. https://www.molicel.com/inr-21700-m65a/."

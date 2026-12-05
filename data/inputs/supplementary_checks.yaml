@@ -1,0 +1,30 @@
+# Inputs of the new sensitivities and checks (scripts/run_supplementary_checks.py). Fixed before results.
+manufacturing_scaling:                # D1: cell-manufacturing energy split by what it scales with (Degen et al. 2023, shares in
+                                      # data/inputs/aflmb.yaml manufacturing: dry room 24.8 %, formation 23.1 %, coating+drying 27.7 %)
+  per_cell_keys: [dry_room_share]     # + formation share below: per-cell part (dry room, formation)
+  formation_share: 0.231              # SOURCE Degen 2023 Table 1 (as in aflmb.yaml comment: formation 23.1 %)
+  coating_drying_share: 0.277         # SOURCE Degen 2023 (aflmb.yaml comment: electrode coating + drying 27.7 %) -> scales with coated mass
+                                      # remainder (1 - dry room - formation - coating/drying) scales with electrode area
+                                      # (mixing, calendering, slitting, winding, assembly per area of electrode)
+  calibration_cell: molicel_m65a      # the base cell keeps the base kWh/kWh (30)
+  af_electrode_count: 1               # AF-6.5: cathode only (no anode coating line); Li-ion: cathode + anode
+allocation:                           # E2: production burden (materials, manufacturing, pack share) split between first and second life
+  variants: [delivered_energy, fifty_fifty]
+extrapolation:                        # F1
+  ea_cal_sensitivity_J_mol: 30000     # Ea = 30 kJ/mol for both cells (no k_cyc refit)
+  calendar_data_days: 490             # 70 weeks (Majherova et al. 2025, ChemRxiv / JES), fit grid <= 45 C
+plated_li_porosity: [0.30, 0.50]      # G2: porosity of the plated lithium (packing factor = 1 / (1 - porosity))
+li2nio2:                              # G3
+  q_first_charge_mAh_g: [300, 370]    # literature range for practical Li2NiO2 first-charge (delithiation) capacity
+                                      # (theoretical 513 mAh/g for 2 Li); ASSUMPTION range, check only
+crc_pair:                             # H1: two cells with about the same change in carbon per cell but different CRC
+  max_carbon_change_diff_pct: 2.0     # "about the same": |difference of the per-cell changes| <= 2 percentage points
+  min_crc_diff: 0.3                   # "clearly different"
+histogram:                            # E1
+  bin_width: 0.02
+  near_threshold_soh: 0.70            # the end-of-first-life threshold of the base
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  degen2023: "Degen et al. (2023). Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells. Nature Energy 8, 1284-1295. doi:10.1038/s41560-023-01355-z"
+  majherova2025: "Majherova et al. (2025). Revealing how silicon oxide accelerates calendar ageing of commercial 21700 nickel-rich lithium-ion cells. Journal of The Electrochemical Society 172, 090505. doi:10.1149/1945-7111/adfe98"

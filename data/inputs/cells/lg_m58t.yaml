@@ -1,0 +1,32 @@
+# LG Energy Solution INR21700-M58T — extension cell (Korea)
+# LG product specification 2021-LSD-MBD-b00020 rev 1.5 (2022-05-31), via NKON / retailer copies.
+name: LG INR21700-M58T
+role: extension
+manufacturing_site: Korea
+datasheet:
+  capacity_Ah: 5.65                # typical 5650 mAh; minimum 5570 mAh
+  capacity_min_Ah: 5.57
+  energy_Wh: 20.4                  # 5.65 Ah x 3.612 V nominal
+  nominal_voltage_V: 3.612
+  charge_voltage_V: 4.2
+  discharge_cutoff_V: 2.5
+  mass_kg: 0.0712                  # 71.2 +/- 1.0 g
+  diameter_mm: 21.8                # max
+  height_mm: 71.0                  # max
+chemistry:                         # ASSUMPTION: high-Ni NMC + graphite/SiOx
+  cathode: NMC811
+  anode: graphite_SiOx
+  anode_SiOx_frac_of_AM_design: null
+design_rules:
+  q_cat_mAh_g: 205.0
+  t_cu_m: 6.0e-6
+  t_al_m: 10.0e-6
+  t_sep_m: 9.0e-6
+  porosity_pos: 0.20
+  porosity_neg: 0.22
+  am_vol_frac_pos: 0.76
+  am_vol_frac_neg: 0.72
+
+# Sources of the externally sourced values in this file.
+citations:
+  lg_m58t_spec: "LG Energy Solution, product specification INR21700-M58T, 2021-LSD-MBD-b00020 rev. 1.5 (2022-05-31), via NKON / retailer copies."

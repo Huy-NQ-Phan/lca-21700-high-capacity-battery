@@ -1,0 +1,38 @@
+cell,variant,electrolyte_case,material,kgCO2e_per_kWh
+LG M50,datasheet,Li-ion (GREET),cathode_AM,30.961145989248408
+LG M50,datasheet,Li-ion (GREET),cathode_inactive,0.30657900649604425
+LG M50,datasheet,Li-ion (GREET),anode_graphite,23.744368330121794
+LG M50,datasheet,Li-ion (GREET),anode_SiOx,0.05985942092972187
+LG M50,datasheet,Li-ion (GREET),anode_inactive,0.1612017862172959
+LG M50,datasheet,Li-ion (GREET),Cu_foil,1.1772065123251203
+LG M50,datasheet,Li-ion (GREET),Al_foil,0.9182784471073714
+LG M50,datasheet,Li-ion (GREET),separator,0.06659893868130291
+LG M50,datasheet,Li-ion (GREET),electrolyte,0.8932764065954703
+LG M50,datasheet,Li-ion (GREET),housing,1.488857293261873
+M65A,datasheet,Li-ion (GREET),cathode_AM,35.491056999051516
+M65A,datasheet,Li-ion (GREET),cathode_inactive,0.3314489670761285
+M65A,datasheet,Li-ion (GREET),anode_graphite,14.066378372670261
+M65A,datasheet,Li-ion (GREET),anode_SiOx,0.7863545677028426
+M65A,datasheet,Li-ion (GREET),anode_inactive,0.11571899750276567
+M65A,datasheet,Li-ion (GREET),Cu_foil,0.41390989926353355
+M65A,datasheet,Li-ion (GREET),Al_foil,0.40358736504457376
+M65A,datasheet,Li-ion (GREET),separator,0.03512462730034133
+M65A,datasheet,Li-ion (GREET),electrolyte,0.5355954926091454
+M65A,datasheet,Li-ion (GREET),housing,1.2079001378788854
+M65A,datasheet,Li-ion (GREET),mass_closure_gap,3.1446749745449356
+AFLMB,6.5Ah,base_dualsalt,cathode_AM,29.254037667823628
+AFLMB,6.5Ah,base_dualsalt,cathode_inactive,0.3129701805470732
+AFLMB,6.5Ah,base_dualsalt,Cu_foil,0.44294496168808983
+AFLMB,6.5Ah,base_dualsalt,Al_foil,0.38108675256636443
+AFLMB,6.5Ah,base_dualsalt,separator,0.0658716497336721
+AFLMB,6.5Ah,base_dualsalt,housing,1.141322964924931
+AFLMB,6.5Ah,base_dualsalt,prelith_Li2NiO2,3.8777459312379725
+AFLMB,6.5Ah,base_dualsalt,electrolyte,0.7396012758610008
+AFLMB,max,base_dualsalt,cathode_AM,29.254037667823628
+AFLMB,max,base_dualsalt,cathode_inactive,0.3129701805470732
+AFLMB,max,base_dualsalt,Cu_foil,0.4429449616880899
+AFLMB,max,base_dualsalt,Al_foil,0.3810867525663644
+AFLMB,max,base_dualsalt,separator,0.06587164973367211
+AFLMB,max,base_dualsalt,housing,1.1210639505518811
+AFLMB,max,base_dualsalt,prelith_Li2NiO2,3.8777459312379725
+AFLMB,max,base_dualsalt,electrolyte,0.7396012758610009

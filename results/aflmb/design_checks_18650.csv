@@ -1,0 +1,6 @@
+source,model_wh_per_kg,reported_wh_per_kg,deviation,pass_10pct,model_mass_g,reported_mass_g,model_housing_g,fill_fraction_in_scaled_18650,note
+vistec25,320.59041194510826,308.9194273019008,0.037780028097105234,True,39.0352472616764,40.51,8.919918621676404,1.0638149930800835,0.2C capacity (model q = 212 mAh/g NMC90); reported Wh/kg recomputed at 0.2C from Table S4
+vistec25,332.5664344579454,320.0,0.0392701076810793,True,39.0352472616764,40.51,8.919918621676404,1.0693651493453418,"0.1C capacity as reported (320 Wh/kg, Table S4)"
+chemsci26,320.722628103314,293.0,0.0946164781683072,True,41.1934338216764,,8.919918621676404,0.9890296097391148,40 vol% TTE capacity 195.8 mAh/g NMC; reported range 278-308 Wh/kg
+info: vistec25 scaled 18650->21700 by can volume,396.76617384406387,,0.24503823429068206,,,,,,18650 energy 12.51 Wh x volume ratio 1.588 = 19.87 Wh vs model as-built max-in-can 21700 24.73 Wh (deviation = energy ratio - 1)
+info: chemsci26 (model energy at 40 % TTE) scaled 18650->21700 by can volume,396.76617384406387,,0.1793224205540227,,,,,,18650 energy 13.21 Wh x volume ratio 1.588 = 20.97 Wh vs model as-built max-in-can 21700 24.73 Wh (deviation = energy ratio - 1)

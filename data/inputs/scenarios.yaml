@@ -1,0 +1,49 @@
+# Scenario definitions. Values marked null must be filled before the corresponding run.
+baseline:
+  vehicle_life_years: 20
+  annual_km: 12179                 # Tseng et al. 2025 (MOENV)
+  eol_soh: 0.70
+  allocation: cut_off
+  grid_trajectory: actual
+  second_life: true
+  recycling_route: hydro
+
+manufacturing:
+  cell_energy_kWh_per_kWh_cell:    # not set here (see preliminary_assumptions.yaml manufacturing)
+    low: null
+    base: null
+    high: null
+  energy_carrier_cathode_production: natural_gas
+
+materials:
+  graphite_choice: synthetic_argonne2025   # or greet2024
+  # SiOx supply grid: the model uses the Taiwan use-phase grid as a stand-in; effect of the China grid quantified in
+  # scripts/run_siox_supply_grid.py (results/inventory_checks/siox_supply_grid.csv). Unused key si_supply_grid_kgco2_per_kwh
+  # removed.
+  graphite_factor_kgCO2e_per_kg:
+    greet2024: 8.875               # extracted (GHG, per kg)
+    synthetic_argonne2025: 29.7    # Pandey et al. 2025, RSC Environ. Sci.: Adv.
+  nickel_route: greet_default      # alternatives: indonesia_hpal (factor not implemented)
+  lithium_route:
+    li2co3_brine_share: 0.45       # GREET default
+    lioh_brine_share: 0.20         # GREET default
+
+m65a_sensitivity:
+  anode_Si_wt_frac: [0.0, 0.05, 0.10, 0.15]
+  calendar_ageing_factor_vs_lgm50: [1.0, 1.5, 2.0]
+  cathode_virtual: [NCA, NMC811]
+
+operation:
+  soc_window: [[0.0, 1.0], [0.1, 0.9]]
+  climate: [taiwan_hourly, constant_25C]
+
+eol:
+  recycling_routes: [pyro, hydro, direct]
+  allocation_methods: [cut_off, avoided_burden]
+  eol_soh: [0.70, 0.80]
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  pandey2025: "Pandey et al. (2025). Energy, greenhouse gas, and water life cycle analysis of synthetic graphite anode production in the United States. Environmental Science: Advances 4, 2055-2068. doi:10.1039/d5va00171d"
+  tseng2025: "Tseng et al. (2025). Costs and carbon: Evaluating the tradeoffs in Taiwan's shift toward electric vehicles. International Journal of Sustainable Transportation 19, 363-374. doi:10.1080/15568318.2025.2490488"

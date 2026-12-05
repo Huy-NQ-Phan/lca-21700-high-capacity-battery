@@ -1,0 +1,14 @@
+# Basis of the LG M50 calendar calibration used by
+# pipeline.load_assumptions(). No value is hard-coded here.
+# bias_corrected (base): k_cal = fitted k_cal / expected check-up inflation of the calibration data
+# (pooled fit, results/checkup_bias/calibration_bias.csv, column below, row 0 = ChemRxiv 2025 LG M50 calibration;
+# macro \CalibBias).
+# fitted: k_cal exactly as fitted (preliminary_assumptions.yaml) = the previous base. Kept as the named sensitivity
+# "uncorrected calibration, conservative absolute values" (overrides {"_calendar": {"basis": "fitted"}}) and used by
+# the validation scripts that compare data with the model as fitted (run_checkup_bias.py, validate_calendar_crosscell.py).
+basis: bias_corrected
+bias_source:
+  file: results/checkup_bias/calibration_bias.csv
+  column: "expected_inflation[50E only (3 vs 3 cells per condition)]"   # Samsung 50E only;
+                                                                        # pooled fit incl. Sony VTC5A = SI sensitivity "original overview file"
+  row: 0

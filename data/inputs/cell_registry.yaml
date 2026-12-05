@@ -1,0 +1,141 @@
+# Cell registry — single source of cell codes, LaTeX names and the labels under which each cell appears in
+# results/*.csv. Created 2026-12-02.
+# Results files are NOT renamed: `aliases` lists the existing labels. Colours/markers: figures/style.yaml.
+#
+# aliases           exact strings found in cell-identifying columns of results/**/*.csv (cell, label, key, cell_key,
+# reference, reference_cell, marker, case, index of nongwp.csv). tests/test_macros.py checks that each exists.
+# variant_aliases   labels of design/inventory sensitivities of the same cell (not the base cell).
+# generic_aliases   label shared by several cells; the csv column `variant` decides the cell (stated per entry).
+
+main:
+  - code: "Si-5.0"
+    latex: {macro: SiFive, text: "Si-5.0"}
+    commercial_name: "LG INR21700-M50"
+    route: Si
+    capacity_Ah_nominal: 5.0
+    # the Si-5.0 SiOx share is defined ONCE, in cells/lg_m50.yaml chemistry.siox_share_anode_am (design and aging)
+    column_tokens: ["lg_", "LG M50 (teardown)", "_vs_LG"]     # cell name inside column names (fig2/fig7/montecarlo*.csv)
+    aliases: ["LG M50", "lg_m50", "LG INR21700-M50", "LG M50 (teardown)", "LG M50 (Taiwan plant)",
+              "LG M50 (own site, v2 basis)"]
+    alias_notes: {"LG M50 (Taiwan plant)": "same cell at the Taiwan plant grid (levers_sequential.csv, Fig. 4d / 6a)",
+                  "LG M50 (own site, v2 basis)": "tte_breakeven.csv reference at the LG plant grid"}
+  - code: "Si-6.5"
+    latex: {macro: SiSix, text: "Si-6.5"}
+    commercial_name: "Molicel INR-21700-M65A"
+    route: Si
+    capacity_Ah_nominal: 6.5
+    siox_share_anode_am: 0.183          # inferred by mass closure (pipeline.infer_si_frac), same definition as Si-5.0
+    si_wt_pct: 11.7                     # = siox_share x 0.638 (design_target/si_breakeven.csv base_si_wt_pct_anode)
+    column_tokens: ["m65a_", "M65A", "_vs_M65A"]
+    aliases: ["M65A", "molicel_m65a", "Molicel INR-21700-M65A", "M65A (HE rules, base)",
+              "M65A Si-derived"]                       # "M65A Si-derived": fig_soh_trajectories.csv column `case`
+    variant_aliases: ["M65A (LG rules)", "M65A LG-like calendar"]
+  - code: "AF-6.5"
+    latex: {macro: AFsix, text: "AF-6.5"}
+    commercial_name: "anode-free Li-metal 21700, 6.5 Ah (this study; NMC90 + Li2NiO2, carbonate dual-salt)"
+    route: AF
+    capacity_Ah_nominal: 6.5
+    si_wt_pct: null
+    column_tokens: ["AFLMB_6.5Ah"]
+    aliases: ["AFLMB 6.5Ah", "AFLMB 6.5 Ah", "AFLMB 6.5Ah | base_dualsalt", "aflmb_6.5Ah",
+              "AFLMB 6.5Ah (NMC90 + Li2NiO2, base)"]
+    variant_aliases: ["AFLMB 6.5Ah | AF-literature loading 14.7 (VISTEC)", "AFLMB 6.5Ah | AF-literature loading 18.45 (Chem.Sci.)",
+                      "AFLMB 6.5Ah | AF-literature loading 23", "AFLMB 6.5Ah | electrolyte 1.30 g/Ah",
+                      "AFLMB 6.5Ah | electrolyte 1.54 g/Ah (~10 g practical)", "AFLMB 6.5Ah | plated Li packing 1.5"]
+    generic_aliases: {"AFLMB": "stages.csv, materials.csv, levers_all_cells.csv: rows with variant == '6.5Ah'"}
+  - code: "AF-6.5 (NCA)"
+    latex: {macro: AFsixNCA, text: "AF-6.5 (NCA)"}
+    commercial_name: "anode-free variant with the M65A NCA positive electrode unchanged (this study)"
+    route: AF
+    capacity_Ah_nominal: 6.5
+    si_wt_pct: null
+    aliases: ["AFLMB-NCA"]
+    variant_aliases: ["AFLMB-NCA + Li2NiO2", "AFLMB-NCA | electrolyte 1.3 g/Ah"]
+
+si_only:                                # SI cells keep commercial / author names
+  - code: "AF-max"
+    latex: {macro: AFmax, text: "AF-max"}
+    commercial_name: "anode-free max-in-can 6.62 Ah (this study)"
+    route: AF
+    capacity_Ah_nominal: 6.62
+    column_tokens: ["AFLMB_max"]
+    aliases: ["AFLMB max", "AFLMB max | base_dualsalt", "aflmb_max", "AFLMB max-in-can", "AFLMB max (NMC90 + Li2NiO2, base)"]
+    variant_aliases: ["AFLMB max | AF-literature loading 14.7 (VISTEC)", "AFLMB max | AF-literature loading 18.45 (Chem.Sci.)",
+                      "AFLMB max | AF-literature loading 23", "AFLMB max | electrolyte 1.30 g/Ah",
+                      "AFLMB max | electrolyte 1.54 g/Ah (~10 g practical)", "AFLMB max | plated Li packing 1.5"]
+    generic_aliases: {"AFLMB": "stages.csv, materials.csv, levers_all_cells.csv: rows with variant == 'max'"}
+  - code: "Samsung 50E"
+    latex: {macro: SamsungFiftyE, text: "Samsung 50E"}
+    commercial_name: "Samsung INR21700-50E"
+    route: Si
+    capacity_Ah_nominal: 5.0
+    aliases: ["samsung_50e", "Samsung INR21700-50E", "Samsung 50E (HE rules)", "Samsung 50E (Stroebl)", "Stroebl 2024 Samsung 50E"]
+    variant_aliases: ["Samsung 50E (LG rules)"]
+  - code: "LG M58T"
+    latex: {macro: LGMFiftyEightT, text: "LG M58T"}
+    commercial_name: "LG INR21700-M58T"
+    route: Si
+    capacity_Ah_nominal: 5.65
+    aliases: ["lg_m58t", "LG INR21700-M58T", "LG M58T (HE rules)"]
+    variant_aliases: ["LG M58T (LG rules)"]
+  - code: "EVE 50E"
+    latex: {macro: EVEFiftyE, text: "EVE 50E"}
+    commercial_name: "EVE INR21700/50E"
+    route: Si
+    capacity_Ah_nominal: 5.0
+    aliases: ["eve_50e", "EVE INR21700/50E"]
+  - code: "LG M50T"
+    latex: {macro: LGMFiftyT, text: "LG M50T"}
+    commercial_name: "LG INR21700-M50T (WMG calendar data, validation only)"
+    route: Si
+    aliases: ["LG INR21700-M50T", "LG M50T (WMG)"]
+  - code: "Sony VTC5A"
+    latex: {macro: SonyVTC, text: "Sony VTC5A"}
+    commercial_name: "Sony US18650VTC5A (Wildfeuer 2023 check-up data)"
+    route: Si
+    aliases: ["Sony US18650VTC5A", "Sony VTC5A (Wildfeuer)", "Wildfeuer 2023 VTC5A"]
+  - code: "Weber 2019"
+    latex: {macro: WeberNineteen, text: "Weber et al. 2019"}
+    commercial_name: "anode-free pouch 403025 (Weber et al. 2019, Nat. Energy 4:683)"
+    route: AF
+    aliases: ["weber19", "Weber et al. 2019"]
+  - code: "Louli 2020"
+    latex: {macro: LouliTwenty, text: "Louli et al. 2020"}
+    commercial_name: "anode-free pouch 403025 (Louli et al. 2020, Nat. Energy 5:693)"
+    route: AF
+    aliases: ["louli20", "Louli et al. 2020"]
+  - code: "Sangsanit 2025"
+    latex: {macro: SangsanitTwentyFive, text: "Sangsanit et al. 2025"}
+    commercial_name: "anode-free 18650 (Sangsanit et al. 2025, VISTEC, Nano Lett. 25:9047)"
+    route: AF
+    aliases: ["vistec25", "Sangsanit et al. 2025 (VISTEC, Nano Lett. 25:9047)", "18650 re-design vistec25"]
+  - code: "Joraleechanchai 2026"
+    latex: {macro: JoraleechanchaiTwentySix, text: "Joraleechanchai et al. 2026"}
+    commercial_name: "anode-free 18650 (Joraleechanchai et al. 2026, Chem. Sci. 17:8453)"
+    route: AF
+    aliases: ["chemsci26", "Joraleechanchai et al. 2026 (Chem. Sci.)", "18650 re-design chemsci26"]
+
+# Labels found in cell-identifying columns that are deliberately NOT cells of this study (no code):
+not_registered:
+  external_lca_cells: "crc/external.csv: Voss 2025 / Peters 2021 / Pushpendra 2026 cells (P2/O3-NMMT, O3-ZNMT, NVPF, NFPP,
+                       Mn-PBA, O3-NFM111, Fe-PBA, LFP/graphite (blend 75/25), LFP/SGr, LFP/NGr, LFP/graphite,
+                       NMC622/graphite, NMMT (HC), NaMM (HC), Na-NMC111 (HC), Fe-PBA (HC), Na4MnV(PO4)3 (HC),
+                       NMC622 baseline 50 % NGr, NMC622 at 176.6 Wh/kg, 25 % NGr)"
+  test_cells: "individual test cells: Kirkaldy 'cell A..H (xxdegC)' (calibration/kirkaldy_timeseries_fit.csv), Wildfeuer
+               BW-VTC-152..200 (checkup_bias/inflation.csv)"
+  isolines: "map.csv 'parametric x_SiOx=0.0..0.4' (virtual cells of the parametric model)"
+  datasets_and_fits: "dataset column labels of check-up / cross-cell files (e.g. 'ChemRxiv 2025 LG M50 (calibration of k_cal)',
+                      'WMG Kuzhiyil 2025 LG M50T (validation)', fit descriptions)"
+  vehicles: "fig5_vehicle_context.csv vehicle labels (EV/HEV/ICE)"
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  joraleechanchai2026: "Joraleechanchai et al. (2026). Solvation-driven interphase engineering and mechanical failure pathways in large-scale anode-free lithium metal batteries. Chemical Science 17, 8453-8471. doi:10.1039/d6sc00025h"
+  kuzhiyil2025: "Kuzhiyil et al. (2025). Lithium-ion battery degradation modelling using universal differential equations: Development of a cost-effective parameterisation methodology. Applied Energy 382, 125221. doi:10.1016/j.apenergy.2024.125221"
+  louli2020: "Louli et al. (2020). Diagnosing and correcting anode-free cell failure via electrolyte and morphological analysis. Nature Energy 5, 693-702. doi:10.1038/s41560-020-0668-8"
+  molicel_m65a: "E-One Moli Energy Corp. (2025). Product Data Sheet, Model INR-21700-M65A, Version 0.1. https://www.molicel.com/inr-21700-m65a/."
+  pushpendra2026: "Pushpendra et al. (2026). Assessing the critical role of graphite in the carbon footprint of lithium-ion battery production. Journal of Energy Storage 161, 121887. doi:10.1016/j.est.2026.121887"
+  sangsanit2025: "Sangsanit et al. (2025). Stable Solid Electrolyte Interphase in Cylindrical Anode-Free Li-Metal NMC90 Batteries with Li$_2$NiO$_2$ Prelithiation and Fluorine-Rich Electrolytes for High Energy Density. Nano Letters 25, 9047-9053. doi:10.1021/acs.nanolett.5c01595"
+  stroebl2024: "Stroebl et al. (2024). A multi-stage lithium-ion battery aging dataset using various experimental design methodologies. Scientific Data 11, 1020. doi:10.1038/s41597-024-03859-z"
+  weber2019: "Weber et al. (2019). Long cycle life and dendrite-free lithium morphology in anode-free lithium pouch cells enabled by a dual-salt liquid electrolyte. Nature Energy 4, 683-689. doi:10.1038/s41560-019-0428-9"
+  wildfeuer2023: "Wildfeuer et al. (2023). Experimental degradation study of a commercial lithium-ion battery. Journal of Power Sources 560, 232498. doi:10.1016/j.jpowsour.2022.232498"

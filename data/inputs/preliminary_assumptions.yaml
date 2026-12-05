@@ -1,0 +1,201 @@
+# Preliminary assumptions for the first full run (v0). Every value has a source or is
+# flagged ASSUMPTION. Replace with calibrated values before reporting final results.
+
+manufacturing:
+  # Energy per kWh of cell capacity (treated as electricity at the site grid).
+  # Degen et al. 2023 (Nat. Energy 8:1284, doi:10.1038/s41560-023-01355-z), bottom-up 2022 plant:
+  # Ni-based LIB cells 20-29 kWh_prod/kWh_cell; NMC900 with C/Si anode lowest (~20.3);
+  # dry rooms, coating/drying and formation dominate.
+  # Older factory-level reviews (Chordia et al. 2021): 50-65 kWh/kWh -> used as high case.
+  # v3: low 20 / base 30 (Degen upper Ni-based bound, incl. some scrap) / high 50.
+  cell_energy_kWh_per_kWh: {low: 20.0, base: 30.0, high: 50.0}
+  # the level above is the kWh/kWh of the reference cell Si-5.0. Every other cell
+  # follows from its electrode masses and areas plus a per-cell part (src/lca21700/manufacturing.py). model: flat =
+  # the same kWh/kWh for every Li-ion cell (pre-X3 base, kept as sensitivity).
+  model: area_cell
+  # area_cell block below is written by scripts/calibrate_manufacturing.py --write-yaml (do not edit by hand)
+  area_cell:                           # written by scripts/calibrate_manufacturing.py
+    line_share: 0.172
+    mass_fraction_in_line: 0.815884
+    dry_room_share: 0.248
+    reference:
+      cell: lg_m50
+      energy_kWh: 0.0182
+      m_cat: 0.025546785
+      A_cat: 0.1027
+      m_an: 0.015309786
+      A_an: 0.1027
+  site_grid_kgCO2e_per_kWh:
+    molicel_m65a: &taiwan_grid 0.540   # Taiwan 2025 (lowcarbonpower.org)
+    lg_m50: *taiwan_grid         # Si-5.0 on the Taiwan plant grid for every functional unit (same as Si-6.5)
+    lg_m50_china: 0.560          # China 2024, Ember Global Electricity Review 2025 (LG Nanjing, Model 3 supply): own-plant sensitivity
+    lg_m50_korea: 0.437          # Korea Aug 2025-Jul 2026, lowcarbonpower.org (LG Ochang; sensitivity)
+    renewable_ppa: 0.03          # ASSUMPTION (lever)
+
+mass_closure:                         # both Li-ion cells closed to their measured mass
+  mode: generic                       # generic (base): the gap (measured - modeled mass) carries a per-gram burden at the cell's
+                                      # own average material intensity (kg CO2e per g of modeled cell materials; conservative);
+                                      # passive (sensitivity): the gap is added to housing, electrolyte and separator in their
+                                      # modeled proportions; none: modeled mass (pre-Z1)
+  cells: [lg_m50, molicel_m65a]       # measured mass: cell yaml measured_mass_kg, else datasheet.mass_kg (Si-5.0: 68 g)
+  passive_parts: [housing, electrolyte, separator]
+
+pack:
+  noncell_to_cell_mass_ratio: 0.40   # ASSUMPTION (cell-to-pack gravimetric ratio ~0.71 for cylindrical packs)
+  noncell_composition:                # ASSUMPTION, mass shares mapped to GREET materials
+    "Aluminum Sheet (Automotive)": 0.45
+    "Steel": 0.15
+    "Copper": 0.05
+    "Plastic: Polypropylene": 0.10
+    "Coolant: Glycol": 0.10
+    "Electronic Parts": 0.10
+    "Thermal Insulation": 0.05
+  pack_energy_kWh: 60.0
+
+cells_electrical:                     # mean DC resistance used for loss estimate
+  lg_m50: {dcir_ohm: 0.022}           # ASSUMPTION (typical 20-25 mOhm for M50/M50T)
+  molicel_m65a: {dcir_ohm: 0.0252}    # digitised datasheet DCIR(SOC), mean over 20-90 % SOC (26.4 over 10-90 %)
+
+use_phase:
+  annual_km: 12179                    # Tseng et al. 2025 (MOENV)
+  vehicle_life_years: 20
+  ev_consumption_kWh_per_km: 0.167    # ASSUMPTION: compact-SUV BEV ~6 km/kWh (WLTC; cf. Model 3 6.4 km/kWh)
+  real_world_factor: 1.15             # ASSUMPTION
+  charge_target_soc: 0.90
+  mean_soc_parked: 0.85               # ASSUMPTION: nightly charge to 90 %
+  mean_soc_parked_min_physical: 0.30  # lowest physically usable parked SoC (daily-driven EV must cover the daily
+                                      # trip, DoD ~0.11, with margin); flag only (was typed in run_design_target.py)
+  driving_c_rate: 0.20                # ASSUMPTION mean discharge C-rate
+  charging_c_rate: 0.15               # ASSUMPTION AC charging
+  battery_temp_offset_C: 3.0          # ASSUMPTION over monthly ambient mean
+  ambient_monthly_mean_C:             # Taipei 1991-2020 normals, CWA
+    [16.4, 16.9, 18.8, 22.3, 25.6, 28.2, 29.9, 29.5, 27.7, 24.6, 21.9, 18.2]
+  grid_kgCO2e_per_kWh: 0.540          # Taiwan 2025, held constant in the main case
+  grid_scenario: constant             # constant | policy | delayed (data/inputs/grid.yaml trajectories)
+  start_year: 2026
+
+ageing:
+  # v4: calibrated with scripts/calibrate_ageing.py
+  # Calendar: Q_cal = k * sqrt(days) * f(SOC) * Arrhenius(Ea_cal); fit to the digitised LG M50 70-week grid
+  # (0/25/45 C x 8 SoC x 3 times, n=96; ChemRxiv 2025 doi 10.26434/chemrxiv-2025-vndg1), RMSE ~1 %-pt
+  k_cal_25C_80soc_per_sqrt_day: 0.002876
+  soc_factor: {intercept: 0.491, slope: 0.636}   # f(SOC) = 0.491 + 0.636*SOC (f(0.8)=1)
+  ea_cal_J_mol: 15670                 # fitted, SE 1.2 kJ/mol (v1-v3: 37.5 kJ/mol from a mislabelled 40 C anchor)
+  # the 60 C points of the 70-week grid are left out of the fit. They show accelerating loss (up to 24 % vs
+  # 11 % max at <= 45 C), i.e. a mechanism the sqrt(t) law does not follow, and 60 C storage is outside the Taiwan use
+  # range (fleet battery temperature well below 45 C). Check (results/supplementary_checks/i3_calendar_60C.csv): the <= 45 C fit
+  # under-predicts the 60 C loss by ~4 %-pt on average; a fit that includes 60 C gives Ea ~29 kJ/mol and a worse fit
+  # at <= 45 C (RMSE 1.4 vs 1.0 %-pt). That case is covered by the Ea = 30 kJ/mol sensitivity (supplementary_checks.yaml, F1).
+  # Cycle: linear in EFC. LG M50: raw Kirkaldy et al. data (Zenodo 7235857, 0-100 % SoC,
+  # 0.3C/1C, 8 cells, ~970 EFC) minus modelled calendar share (bias-corrected basis) -> 1.54e-4 /EFC
+  # (datasheet rating 500 cycles would give 3.56e-4: conservative spec). Values below are written by
+  # scripts/calibrate_ageing.py --write-yaml. Fitted-basis values before 1.45e-4 / 2.12e-4, Ea 10216 / 39098.
+  k_cyc_per_efc:
+    lg_m50: 1.51e-4
+    molicel_m65a: 2.21e-4             # digitised datasheet curve (23 C, 100 % DoD, ~89.7 % at 350 cycles) minus
+                                      # modelled calendar share (scripts/calibrate_ageing.py). Caveat: charge rate
+                                      # ambiguous in datasheet (0.5C text vs 1C legend) -> possibly harsher than LG test
+                                      # MC range rule (scripts/run_montecarlo.py RANGES m65a_k_cyc):
+                                      # low end = LG M50 measured value (an Si-6.5 cell that cycles as well as the
+                                      # Si-5.0 reference); high end = 1.3 x this fit (single digitised curve, one
+                                      # temperature, ambiguous C-rate: +30 % covers the digitising and C-rate spread)
+  cycle_T_dependence:                 # raw data: no increase 28->42 C cell temp; strong increase at 16 C (plating)
+    ea_high_J_mol: 10426
+    ea_low_J_mol: 37923
+  dod_exponent: 0.5                   # ASSUMPTION per-EFC damage scales with DoD^0.5
+  # Si scaling of calendar fade (ratio vs graphite, Bischof et al. 2024, Table I, 100 % SoC)
+  si_scaling:
+    si_wt_pct: [0.0, 3.0, 5.8, 20.8]
+    T_C: [25, 45, 60]
+    ratio: [[1.00, 1.00, 1.00], [1.29, 1.83, 1.84], [1.59, 1.96, 2.16], [1.46, 2.15, 2.84]]
+    # Single definition: Si content of a cell = SiOx share of the anode active material x si_mass_share_in_SiO.
+    # Si-5.0: cells/lg_m50.yaml chemistry.siox_share_anode_am (1 %, Chen 2020 electrochemistry), design AND aging.
+    # Kuzhiyil et al. 2025 "2 % volume fraction of silicon" refers to LG M50T (2 vol% Si of anode AM -> 3.3 % SiOx); not a
+    # Si-5.0 bound (MC range 1-10 %, upper bound = EDS of Chen 2020). Kept as sensitivity.m50t_siox_share.
+    si_wt_pct_cell: {}                # explicit Si wt% overrides only (sensitivities); empty in the base
+    method: power                     # ratio = 1 + a(T) Si^b, b common to all T, fitted to the table at run time;
+                                      # 'interp' = old bilinear interpolation (sensitivity; table non-monotonic at 25 C)
+    sensitivity:                      # sensitivity rows (fig2_comparison, scenario matrix ageing group)
+      si_wt_pct_ref_old: 2.0          # previous Si-5.0 reference (Kuzhiyil "2 vol% Si" of LG M50T, read as 2 wt%); no longer
+                                      # used: replaced by the M50T scenario at m50t_siox_share (design and aging)
+      eds_siox_share: 0.10            # Si-5.0 SiOx share from large-area EDS (Chen 2020), design AND aging (scenario);
+                                      # also the upper bound of monte_carlo.lg_siox_share
+      m50t_siox_share: 0.033          # LG M50T, Kuzhiyil 2025: 2 vol% Si of the anode AM -> 3.3 % SiOx. Sensitivity scenario
+                                      # "Si-5.0 reference as M50T" (design and aging; RatioDelSiTwoWt); was the MC upper bound before Z2
+    si_mass_share_in_SiO: 0.638
+    si_mass_share_in_SiC: 0.50       # Si-C composite (SCC55-type), ASSUMPTION
+  calendar_ratio_measured:            # k_cal(cell)/k_cal(LG M50) from the calendar test; null = Si-derived
+    molicel_m65a: null
+    lg_m58t: null
+    samsung_50e: null
+    eve_50e: null
+  si_excess_scale: 1.0                # scales Si-induced extra calendar fade (Si-C sensitivity: 0.5, 0)
+  calendar_factor_m65a: [1.0]         # extra multiplier on top of Si scaling (sensitivity only)
+  eol_soh_first_life: 0.70
+  si_factor_reference_T_C: 30          # temperature at which the Si-derived calendar factor is reported
+                                      # (calendar_factor_at_30C, SiCalFactor); was typed as 303.15 K in pipeline.py
+
+second_life:
+  enabled: true
+  efc_per_year: 300                   # ASSUMPTION grid storage (cf. Moy et al. 2024 synthetic duty). Unit: equivalent full
+                                      # cycles per year (energy throughput / capacity), used as such for ageing AND for
+                                      # delivered energy (delivered energy used 300 x dod = 240 EFC/yr previously).
+  dod: 0.8                            # depth of each cycle: sets the per-EFC damage (dod^dod_exponent), not the throughput
+  mean_soc: 0.5
+  temp_C: 30.0
+  c_rate: 0.25
+  end_soh: 0.55                       # ASSUMPTION
+  max_years: 10
+  calendar_share_of_first_life_loss: 0.5   # ASSUMPTION: share of the first-life loss treated as calendar-type
+                                      # when starting the second-life sqrt(t) clock; was typed in pipeline.simulate_second_life
+  repurposing_kgCO2e_per_kWh: 2.0     # ASSUMPTION: testing, sorting, new BMS/enclosure share; no cell-level inventory
+                                      # exists (Kamath/Schulz-Moenninghoff include only testing+transport). MC range 0-8
+
+eol:
+  # Hydrometallurgical recycling burden ~2.07-2.64 kg CO2e/kg module input (MDPI Metals 2023, 13:1915)
+  hydro_burden_kgCO2e_per_kg_cell: 2.3
+  # Credit for recycled cathode active material: -6.46 kg CO2e/kg CAM (MDPI Batteries 2023, 9:375; Canadian case)
+  credit_kgCO2e_per_kg_cam: -6.46
+  cam_recovery: 0.90                  # ASSUMPTION
+
+monte_carlo:                          # main Monte Carlo (scripts/run_montecarlo.py); was typed in build_all.py (--n 1000)
+  n: 1000                             # and as the script default (seed 1)
+  seed: 1
+  lg_siox_share: [0.01, 0.10]         # Si-5.0 SiOx share (design AND aging), U(1, 10) %: Chen 2020
+                                       # electrochemistry (1 %, base) to Chen 2020 large-area EDS (10 %, = sensitivity.eds_siox_share).
+                                       # Before Z2: U(1, 3.3) %, upper bound LG M50T (Kuzhiyil 2025, sensitivity.m50t_siox_share).
+  # Second-life and end-of-first-life inputs, drawn from a third random stream (seed_sl) so the
+  # draws of every other input stay identical to the previous Monte Carlo (same seed, same order).
+  seed_sl: 3
+  second_life_end_soh: [0.50, 0.60]    # final end of life 50-60 % SoH (UK OPSS 2023, safety of second-life batteries in BESS)
+  second_life_efc_per_year: [150, 365] # ASSUMPTION: from sparse cycling to one full cycle per day; base 300 (Moy et al. 2024)
+  eol_soh_first_life: [0.70, 0.80]     # repurposing-start rule: EV end of first life at 70-80 % SoH (Patel et al. 2024,
+                                       # Front. Chem. 12:1358417; UK OPSS 2023: 75-80 %)
+
+vehicle_context:                      # RQ5 (Toyota Corolla Cross pair, Taiwan Energy Administration certificates 2024)
+  ice_km_per_L: 14.25                 # 14.2-14.3 km/L
+  hev_km_per_L: 23.3                  # 23.1-23.5 km/L
+  fuel_real_world_factor: 1.25        # ASSUMPTION (certificates mostly NEDC-type)
+  gasoline_wtw_kgCO2e_per_L: 2.92     # 0.60 WTP + 2.32 PTW (MOENV, via Tseng et al. 2025)
+  vehicle_mass_kg: {ice: 1385, hev: 1410, ev_glider: 1350}   # ASSUMPTION
+  production_kgCO2e_per_kg: {ice: 4.97, hev: 6.50, glider: 4.97}   # Tseng et al. 2025 Table 2 (glider ~ICE)
+
+levers:                               # RQ3, applied one at a time to the M65A baseline
+  renewable_cell_plant: {site_grid_kgCO2e_per_kWh: 0.03}
+  low_energy_electrodes: {manufacturing_energy_factor: 0.70}      # ASSUMPTION (dry electrode / drying recovery)
+  low_carbon_nickel: {niso4_factor: 0.50}                         # ASSUMPTION
+  recycled_cam_share: {share: 0.30}
+  low_carbon_graphite: {graphite_choice: greet2024}
+  soc_window_80: {charge_target_soc: 0.80, mean_soc_parked: 0.75}
+  second_life: {enabled: true}
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  bischof2024: "Bischof et al. (2024). Aging Mechanism For Calendar Aging of Li-Ion Cells With Si/Graphite Anodes. Journal of The Electrochemical Society 171, 010510. doi:10.1149/1945-7111/ad1b7c"
+  chen2020: "Chen et al. (2020). Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models. Journal of The Electrochemical Society 167, 080534. doi:10.1149/1945-7111/ab9050"
+  chordia2021: "Chordia et al. (2021). Environmental life cycle implications of upscaling lithium-ion battery production. The International Journal of Life Cycle Assessment 26, 2024-2039. doi:10.1007/s11367-021-01976-0"
+  degen2023: "Degen et al. (2023). Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells. Nature Energy 8, 1284-1295. doi:10.1038/s41560-023-01355-z"
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  kuzhiyil2025: "Kuzhiyil et al. (2025). Lithium-ion battery degradation modelling using universal differential equations: Development of a cost-effective parameterisation methodology. Applied Energy 382, 125221. doi:10.1016/j.apenergy.2024.125221"
+  patel2024: "Patel et al. (2024). Lithium-ion battery second life: pathways, challenges and outlook. Frontiers in Chemistry 12, 1358417. doi:10.3389/fchem.2024.1358417"
+  tseng2025: "Tseng et al. (2025). Costs and carbon: Evaluating the tradeoffs in Taiwan's shift toward electric vehicles. International Journal of Sustainable Transportation 19, 363-374. doi:10.1080/15568318.2025.2490488"

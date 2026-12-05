@@ -1,0 +1,36 @@
+# Silicon-based anode inventories
+# Lain et al. (2025) Sustainable Materials and Technologies 45, e01609 — Supporting Information.
+# Physical flows only (ecoinvent background replaced by our own factors in lci.py).
+metallurgical_si:                  # Table S.8, per 1 kg Si (location in paper: Norway)
+  silica_sand_kg: 2.70
+  charcoal_kg: 0.17
+  petroleum_coke_kg: 0.50
+  graphite_kg: 0.10
+  wood_chips_dry_kg: 0.55
+  oxygen_liquid_kg: 0.02
+  coke_MJ: 23.12
+  electricity_MJ: 39.60
+  co_emitted_kg: 2.0               # SiO2 + 2C -> Si + 2CO (added by Lain et al.)
+  process_energy_MJ_per_kg: 62.7
+sio:                               # Table S.9, per 1 kg SiO (location: China), Shin-Etsu patent route
+  silicon_kg: 0.64
+  lpg_kg: 0.53
+  co2_emitted_kg: 1.6
+  first_cycle_loss: 0.35           # used by Lain et al. for SiO (1500 mAh/g)
+  specific_capacity_mAh_g: 1500
+anode_results_per_kWh:             # Table S.20 (anode only, CML, ecoinvent background) — for cross-check
+  graphite_only_kgCO2e: 6.91
+  graphite_10pct_SiOx_kgCO2e: 5.04
+
+si_c_composite:                    # Si-C composite (SCC55-type: nano-Si in porous hard-carbon scaffold, silane CVI)
+  # No public LCI for commercial Si-C. Bottom-up ASSUMPTIONS, varied in sensitivity:
+  si_mass_share: 0.50              # "SCC55"-type composites ~50 wt% Si
+  silane_route_kWh_per_kg_Si: 60.0 # Si -> trichlorosilane -> silane -> deposited Si (polysilicon-like route)
+  hard_carbon_kgCO2e_per_kg: 3.2   # industrial hard carbon (SIB literature, ~3 kg CO2e/kg)
+  cvd_kWh_per_kg: 10.0             # infiltration furnace + carbon coating
+  override_kgCO2e_per_kg: null     # set e.g. 56.7 (GREET high-purity Si as upper bound) for sensitivity
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  lain2025: "Lain et al. (2025). A comparative life cycle assessment of different lithium ion anode manufacturing routes based on graphite and/or silicon. Sustainable Materials and Technologies 45, e01609. doi:10.1016/j.susmat.2025.e01609"

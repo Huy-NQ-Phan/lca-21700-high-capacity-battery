@@ -1,0 +1,46 @@
+# LG INR21700-M50 / M50T — reference cell
+# Geometry and electrode parameters: Chen et al. (2020) J. Electrochem. Soc. 167, 080534,
+# doi:10.1149/1945-7111/ab9050 (as implemented in PyBaMM parameter set "Chen2020").
+# Check values against Chen et al. (2020) / the PyBaMM Chen2020 parameter set before reusing them elsewhere.
+name: LG INR21700-M50
+role: reference
+datasheet:
+  capacity_Ah: 5.0
+  nominal_voltage_V: 3.63          # 18.2 Wh / 5.0 Ah (M50T datasheet 18.2 Wh)
+  energy_Wh: 18.2
+  mass_kg: 0.068                   # 68 g +/- 1 g
+  diameter_mm: 21.1
+  height_mm: 70.15
+chemistry:
+  cathode: NMC811                  # label only; measured composition in cathode_formula
+  cathode_formula: {Ni: 0.829, Mn: 0.051, Co: 0.106, Al: 0.014}   # fix: Chen et al. 2020, EDS atomic ratio of the positive
+                                   # electrode (Ni:Mn:Co:Al = 82.9:5.1:10.6:1.4, normalized to TM + Al); ICP-OES Al is inflated by
+                                   # the current collector. Used for the content-based ADP only.
+  anode: graphite_SiOx
+  siox_share_anode_am: 0.01         # ONE definition of the Si-5.0 SiOx share of the anode active material,
+                                   # used for the design (BOM) AND the aging reference. Consistent with Chen et al. 2020's
+                                   # electrochemistry: anode half-cell 5.0-5.07 mAh/cm2 at 14.85 mg/cm2 implies 0-2.6 % SiOx
+                                   # (electrode-model diagnostic); with 1 % the model gives 5.17 mAh/cm2 and N/P 1.06
+                                   # (Chen, rated cathode 4.87 mAh/cm2: 1.06) and the rated 5.0 Ah (electrode_model.yaml).
+                                   # The 10 % from large-area EDS (Chen 2020) is a scenario (preliminary_assumptions.yaml
+                                   # ageing.si_scaling.sensitivity.eds_siox_share); MC range monte_carlo.lg_siox_share.
+geometry:                          # PyBaMM convention: total coated area (both sides combined)
+  coated_area_m2: 0.1027           # 0.065 m x 1.58 m
+  double_sided: true
+  t_neg_coating_m: 85.2e-6
+  t_pos_coating_m: 75.6e-6
+  t_separator_m: 12.0e-6
+  t_cu_foil_m: 12.0e-6
+  t_al_foil_m: 16.0e-6
+  porosity_neg: 0.25
+  porosity_pos: 0.335
+  porosity_sep: 0.47
+  am_vol_frac_neg: 0.75
+  am_vol_frac_pos: 0.665
+composition:                       # solids weight fractions (ASSUMPTION — teardown values to be added)
+  pos_am_wt: 0.96
+  neg_am_wt: 0.96
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  chen2020: "Chen et al. (2020). Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models. Journal of The Electrochemical Society 167, 080534. doi:10.1149/1945-7111/ab9050"

@@ -1,0 +1,3 @@
+si_excess_scale,base_si_wt_pct_anode,breakeven_si_wt_pct_anode,equivalent_SiOx_share_of_anode_AM,m65a_g_at_base_si,m65a_g_at_zero_si,lg_si_wt_pct,lg_g_per_kWh_del,first_life_yr_at_breakeven,feasible,flag,note
+1.0,11.6754,,,100.38528310124443,74.46113251288101,0.638,72.85767158053285,,False,impossible: even 0 wt% Si gives 74.5 g/kWh,"capacity kept at 6.5 Ah (design unchanged); in reality capacity falls with less Si, so the Si wt% is only an upper bound on the calendar effect"
+0.5,11.6754,,,90.9579374659406,78.35327985379318,0.638,72.85767158053285,,False,impossible: even 0 wt% Si gives 78.4 g/kWh,"capacity kept at 6.5 Ah (design unchanged); in reality capacity falls with less Si, so the Si wt% is only an upper bound on the calendar effect"

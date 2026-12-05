@@ -1,0 +1,35 @@
+# Electricity grid inputs
+taiwan:
+  report_year: 2035               # year at which the policy / delayed grid trajectories are reported
+                                   # (scenario matrix, grid-entry table, Grid* macros); was typed in the scripts
+  mix_2025:                        # share of generation, MOEA monthly energy report (reported by Eco-Business 2026)
+    gas: 0.478
+    coal: 0.354
+    renewables: 0.131
+    nuclear: 0.011
+    other: 0.026                   # remainder (oil, pumped hydro, etc.)
+  plant_factor_kgCO2_per_kWh:      # Shen et al. (2023) Energy Policy 183:113838, Table 1 (2020, general power plants)
+    coal: 0.79
+    fuel_oil: 0.77
+    gas: 0.38
+    renewables: 0.0
+    nuclear: 0.0
+  reported_intensity_kgCO2e_per_kWh:
+    lowcarbonpower_2025: 0.540     # lowcarbonpower.org, 2025
+    tseng2025_baseline: 0.61       # Tseng et al. (2025) IJST
+  trajectories:                    # anchor points (year: kgCO2e/kWh), linear in between, flat after last
+    constant: {2025: 0.540}
+    # policy: starts at the measured 2025 value and meets the official targets used by
+    # Shen et al. (2023) Energy Policy 183:113838, Table 3 (0.318 in 2037, 0.139 in 2050)
+    policy: {2025: 0.540, 2037: 0.318, 2050: 0.139}
+    # delayed: same targets reached ~13 years late (2037 value = Shen 2025 target 0.433)
+    delayed: {2025: 0.540, 2037: 0.433, 2050: 0.318}
+korea:
+  intensity_kgCO2e_per_kWh: 0.437  # lowcarbonpower.org, Aug 2025-Jul 2026 (fossil ~62 %)
+china:
+  intensity_kgCO2e_per_kWh: 0.560  # Ember Global Electricity Review 2025 (2024)
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  shen2023: "Shen et al. (2023). The impact of passenger electric vehicles on carbon reduction and environmental impact under the 2050 net zero policy in Taiwan. Energy Policy 183, 113838. doi:10.1016/j.enpol.2023.113838"
+  tseng2025: "Tseng et al. (2025). Costs and carbon: Evaluating the tradeoffs in Taiwan's shift toward electric vehicles. International Journal of Sustainable Transportation 19, 363-374. doi:10.1080/15568318.2025.2490488"

@@ -1,0 +1,39 @@
+figure,unit,cell,step,lever,level,delta,note,all_levers_combined_check
+3b,g CO2e/kWh delivered,LG M50,0,Baseline,72.85767158053285,,,True
+3b,g CO2e/kWh delivered,LG M50,1,Renewable electricity at cell plant,62.37136783772167,-10.486303742811181,,True
+3b,g CO2e/kWh delivered,LG M50,2,Lower-carbon graphite (GREET vs synthetic),50.96046044001621,-11.410907397705458,,True
+3b,g CO2e/kWh delivered,LG M50,3,Low-carbon nickel sulfate (-50 %),46.309267794186034,-4.651192645830179,,True
+3b,g CO2e/kWh delivered,LG M50,4,Charge limit 80 % (SOC window),44.830651113230964,-1.4786166809550707,,True
+3b,g CO2e/kWh delivered,LG M50,5,Low-energy electrode processing (-30 %),44.6527761425001,-0.177874970730862,,True
+3b,g CO2e/kWh delivered,LG M50,6,30 % recycled cathode material,42.93233050843073,-1.720445634069371,,True
+3b,g CO2e/kWh delivered,M65A,0,Baseline,100.38528310124443,,,True
+3b,g CO2e/kWh delivered,M65A,1,Renewable electricity at cell plant,87.62593812973756,-12.759344971506863,,True
+3b,g CO2e/kWh delivered,M65A,2,Lower-carbon graphite (GREET vs synthetic),76.83608779007871,-10.789850339658855,,True
+3b,g CO2e/kWh delivered,M65A,3,Low-carbon nickel sulfate (-50 %),68.6876732182031,-8.148414571875605,,True
+3b,g CO2e/kWh delivered,M65A,4,Charge limit 80 % (SOC window),65.32664977764028,-3.3610234405628177,,True
+3b,g CO2e/kWh delivered,M65A,5,Low-energy electrode processing (-30 %),65.11407938846091,-0.2125703891793762,,True
+3b,g CO2e/kWh delivered,M65A,6,30 % recycled cathode material,62.198191944985886,-2.9158874434750217,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),0,Baseline,85.67890849819761,,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),1,Renewable electricity at cell plant,70.37890840235785,-15.300000095839764,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),2,Lower-carbon graphite (GREET vs synthetic),53.72986899243239,-16.649039409925464,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),3,Low-carbon nickel sulfate (-50 %),46.94356471665205,-6.7863042757803385,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),4,Low-energy electrode processing (-30 %),46.673564714960754,-0.2700000016912938,,True
+4d,kg CO2e/kWh capacity,LG M50 (Taiwan plant),5,30 % recycled cathode material,44.062065625460754,-2.6114990895000005,,True
+4d,kg CO2e/kWh capacity,M65A,0,Baseline,77.9975926958797,,,True
+4d,kg CO2e/kWh capacity,M65A,1,Renewable electricity at cell plant,65.6472184785089,-12.350374217370799,,True
+4d,kg CO2e/kWh capacity,M65A,2,Lower-carbon graphite (GREET vs synthetic),55.20321138082519,-10.444007097683716,,True
+4d,kg CO2e/kWh capacity,M65A,3,Low-carbon nickel sulfate (-50 %),47.315975048107994,-7.887236332717194,,True
+4d,kg CO2e/kWh capacity,M65A,4,Low-energy electrode processing (-30 %),47.09802726780145,-0.21794778030654527,,True
+4d,kg CO2e/kWh capacity,M65A,5,30 % recycled cathode material,44.10837664721175,-2.9896506205896998,,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,0,Baseline,53.14129885902048,,,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,1,Renewable electricity at cell plant,43.25161079765757,-9.88968806136291,,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,2,Lower-carbon graphite (GREET vs synthetic),43.25161079765757,,NA: no graphite,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,3,Low-carbon nickel sulfate (-50 %),35.44504864332456,-7.806562154333008,,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,4,Low-energy electrode processing (-30 %),35.270524736359334,-0.17452390696522713,,True
+4d,kg CO2e/kWh capacity,AFLMB 6.5Ah,5,30 % recycled cathode material,32.87117842823275,-2.3993463081265816,,True
+4d,kg CO2e/kWh capacity,AFLMB max,0,Baseline,52.960271898869294,,,True
+4d,kg CO2e/kWh capacity,AFLMB max,1,Renewable electricity at cell plant,43.20151351028503,-9.758758388584262,,True
+4d,kg CO2e/kWh capacity,AFLMB max,2,Lower-carbon graphite (GREET vs synthetic),43.20151351028503,,NA: no graphite,True
+4d,kg CO2e/kWh capacity,AFLMB max,3,Low-carbon nickel sulfate (-50 %),35.394951355952024,-7.806562154333008,,True
+4d,kg CO2e/kWh capacity,AFLMB max,4,Low-energy electrode processing (-30 %),35.22273797262407,-0.1722133833279571,,True
+4d,kg CO2e/kWh capacity,AFLMB max,5,30 % recycled cathode material,32.823391664497485,-2.3993463081265816,,True

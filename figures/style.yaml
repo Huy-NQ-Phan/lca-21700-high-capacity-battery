@@ -1,0 +1,129 @@
+# Figure style for spec v3 (owned by the figures folder). make_figures.py reads this file.
+# Colour by ROUTE, lightness by CAPACITY. Marker by route. Codes come from data/inputs/cell_registry.yaml.
+#
+# Cell palette check (OKLab, all pairs, light surface #FFFFFF):
+# lightness band 0.43-0.78 pass; CVD separation worst Si-6.5 vs Si-5.0 dE 22.3 (deutan), tritan 21.5 pass;
+# normal-vision floor dE 23.1 pass; contrast vs white: Si-5.0 2.3:1 (below 3:1) -> every Si-5.0 mark gets a
+# black edge and a direct label, and its text uses text_color (5.4:1). Si-6.5 5.8:1, AF-6.5 4.9:1.
+
+cells:
+  Si-5.0:
+    route: Si
+    color: "#F59342"        # light orange
+    light: "#FCD3B0"        # band / fill tint
+    text_color: "#A65400"   # same hue, darker, for text on white
+    marker: "o"
+    hatch: null
+  Si-6.5:
+    route: Si
+    color: "#B83A00"        # dark orange
+    light: "#E8B49C"
+    text_color: "#B83A00"
+    marker: "o"
+    hatch: null
+  AF-6.5:
+    route: AF
+    color: "#1E6FD9"        # blue, contrasting route
+    light: "#B6CFF2"
+    text_color: "#1A5FBF"
+    marker: "D"
+    hatch: null
+  AF-6.5 (NCA):
+    route: AF
+    color: "#1E6FD9"
+    light: "#B6CFF2"
+    text_color: "#1A5FBF"
+    marker: "D"
+    hatch: "//"
+
+# Other commercial cells shown for context (no code of their own)
+context_cell:
+  color: "#CFD8DC"
+  text_color: "#546E7A"
+  marker: "s"
+
+# Life-cycle stages (never a cell colour). Vivid set chosen outside the orange (Si) and blue (AF) hue ranges;
+# use losses / repurposing / recycling in three different families (red, green, plum).
+# Check (OKLab, all pairs of the six stages): CVD worst use losses vs pack dE 10.3 (deutan), tritan 6.2;
+# normal-vision floor dE 16.5; every stage >= 15.6 from the three cell colours in normal vision.
+# Pack stays a cool neutral on purpose (non-cell). Materials, manufacturing and repurposing are light
+# (contrast < 3:1): nodes keep a black edge and every stage is labelled directly in text_color (>= 4.6:1).
+stages:
+  materials:      {color: "#12CDAE", text_color: "#15846F", label: "Materials"}
+  manufacturing:  {color: "#A984FB", text_color: "#855FD2", label: "Cell manufacturing"}
+  pack_share:     {color: "#7E8A99", text_color: "#6A7584", label: "Pack (non-cell)"}
+  use_losses:     {color: "#F82D63", text_color: "#E50955", label: "Use losses"}
+  repurposing:    {color: "#78E32A", text_color: "#498327", label: "Repurposing"}
+  eol_recycling:  {color: "#7A0969", text_color: "#7A0969", label: "Recycling"}
+
+# Materials (Sankey sources, material lollipops). Check (OKLab, all pairs, 7 colours): CVD worst
+# Li2NiO2 vs SiOx dE 13.0 (deutan), tritan 10.9; normal-vision floor dE 16.3; all >= 15 from the cell colours in
+# normal vision. Materials are rows/nodes with direct labels, never cell identity.
+materials:
+  cathode_AM:       {color: "#BF45FA", text_color: "#AF30E9", label: "Cathode active material", short: "Cathode active\nmaterial"}
+  anode_graphite:   {color: "#116B1A", text_color: "#116B1A", label: "Synthetic graphite", short: "Graphite"}
+  anode_SiOx:       {color: "#F65EAB", text_color: "#CB3486", label: "SiOx"}
+  prelith_Li2NiO2:  {color: "#ECA5FC", text_color: "#A35BB3", label: "Li2NiO2 (prelithiation)"}
+  other:            {color: "#6A0092", text_color: "#6A0092", label: "Foils, binders, separator", short: "Foils, binders,\nseparator"}
+  housing:          {color: "#8F9407", text_color: "#747819", label: "Can & cap"}
+  electrolyte:      {color: "#1BEC3A", text_color: "#228529", label: "Electrolyte"}
+
+# Current-collector foils, Fig. 1 (a) only: neutral, distinct from the separator grey and Si-5.0 orange.
+foils:
+  cu: {color: "#7A3E22", label: "Cu foil"}
+  al: {color: "#9AA2A9", label: "Al foil"}
+
+# Print sizes (rules of 2026-12-02): figures are drawn at their printed width and never scaled afterwards.
+# One sans-serif font for every figure. DejaVu Sans ships with matplotlib, so every machine renders the same
+# glyph widths and the overlap check is valid everywhere.
+print:
+  width_double_mm: 183
+  width_single_mm: 89
+  font_family: "DejaVu Sans"
+  tag_pt: 14            # panel letters, bold
+  axis_label_pt: 9.5    # axis titles / column headers, bold
+  tick_label_pt: 8      # bold
+  text_pt: 7.5          # in-panel text (7-8.5)
+  guide_pt: 7.5         # reading guides, italic grey
+  guide_color: "#666666"
+  key_pt: 11            # the key number of a panel, bold
+  line_pt: 1.4
+  frame_pt: 1.0
+  marker_pt: 5
+  grid_pt: 0.5
+  grid_color: "#4D4D4D"
+  tick_len_pt: 3
+  arrow_lw: 1.4
+  arrow_color: "#333333"
+  halo_lw: 2.5
+  dpi: 600
+
+# Retired by the 2026-12-02 rules (no callout boxes, no pills): kept only for the legacy scripts.
+# Key-number box, one per main figure. Edge = colour of the cell the number is about; face = that colour mixed
+# with white (face_mix = share of white). Text left-aligned; the number itself is set larger than the words.
+callout:
+  edge_width: 2.2
+  rounding: 0.45
+  pad: 0.55
+  face_mix: 0.90
+  text_size: 10.5
+  value_size: 13
+  text_color: "#000000"
+  line_sep: 3             # points between lines
+
+# Diagrams without numeric axes (Sankey): no grid, tinted canvas, column stripes, numbered step pills.
+canvas:
+  face: "#F4F7F9"
+  stripes: ["#E3EAEE", "#E3EAEE", "#E3EAEE"]   # one tint per column; the canvas shows between them
+  flow_alpha: 0.80
+  step_colors: ["#6A0092", "#15846F", "cell"]   # pill fills; "cell" = colour of the cell in the figure
+  step_text: "#FFFFFF"
+  step_arrow: "#455A64"
+
+# Shared elements
+neutral_line: "#333333"
+region_above: "#FDE0DC"     # light red: extra carbon per cell
+region_below: "#DCEFDC"     # light green: less carbon per cell
+callout_face: "#FFFFFF"
+callout_edge: "#000000"
+grid: "#5f5f5f"

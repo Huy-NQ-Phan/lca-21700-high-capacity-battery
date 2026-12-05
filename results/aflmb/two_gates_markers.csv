@@ -1,0 +1,5 @@
+marker,label,implied_ce,electrolyte_class,electrolyte_kgCO2e_per_kg,inside_ce_axis,note
+vistec25,"Sangsanit et al. 2025 (VISTEC, Nano Lett. 25:9047)",0.992589475966305,carbonate,1.9774602533546761,False,"18650, 0.5C/1C, 25 C"
+chemsci26,Joraleechanchai et al. 2026 (Chem. Sci.),0.9955470727844663,lhce_base,163.89699863750843,True,"18650, C/2 CCCV / 1C, 40 vol% TTE, 25 C"
+weber19,Weber et al. 2019,0.9975236983136784,carbonate,1.9774602533546761,True,"pouch, 1.2 MPa, 40 C, 3.6-4.5 V"
+louli20,Louli et al. 2020,0.9988849044250706,carbonate,1.9774602533546761,True,"pouch, optimised dual salt, 40 C"

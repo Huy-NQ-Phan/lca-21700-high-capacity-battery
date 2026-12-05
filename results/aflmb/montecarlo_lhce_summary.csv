@@ -1,0 +1,42 @@
+,p05,median,p95,P_below_1
+tte_kgCO2e_per_kg,223.18563109342554,461.1584805983407,769.6509322984434,
+ef_carbonate,1.651204721972906,2.258622485548769,2.9055514671930673,
+ef_lhce,93.28628260744833,191.83320709168862,318.37067796466135,
+ef_lhce_abated,24.78666197877065,31.17203489194123,38.50838442124634,
+c2g_AFLMB_6.5Ah_lhce,88.87879992014214,125.99943865611857,171.44633738129298,
+ratio_AFLMB_6.5Ah_lhce_vs_M65A,1.104820218933623,1.5670448360941065,2.1589112866561018,0.01
+ratio_AFLMB_6.5Ah_lhce_vs_LG,1.0000089836067694,1.4208672594398073,1.965773522305868,0.05
+c2g_AFLMB_6.5Ah_lhce_abated,60.04552371063352,65.54438855919747,71.29159639330314,
+ratio_AFLMB_6.5Ah_lhce_abated_vs_M65A,0.7886615870521145,0.8201109268900163,0.85901100971604,1.0
+ratio_AFLMB_6.5Ah_lhce_abated_vs_LG,0.715438797738047,0.744556957140623,0.7814353084809933,1.0
+tte_breakeven_6.5Ah_vs_M65A,148.51330702004643,164.18243450530832,182.71259998561408,
+tte_breakeven_6.5Ah_vs_LG,192.59644842928762,216.84140623344103,244.80972713676877,
+c2g_AFLMB_max_lhce,88.61278213670674,125.84208280502975,171.23586077507014,
+ratio_AFLMB_max_lhce_vs_M65A,1.104390514356625,1.5649263964510274,2.1575762856977154,0.011
+ratio_AFLMB_max_lhce_vs_LG,0.9975197977314378,1.4187169586498416,1.965504369162806,0.053
+c2g_AFLMB_max_lhce_abated,59.81978577942652,65.26579105342879,71.15377452498869,
+ratio_AFLMB_max_lhce_abated_vs_M65A,0.7841353631310948,0.8177810411257674,0.8582303894706536,1.0
+ratio_AFLMB_max_lhce_abated_vs_LG,0.711242833763897,0.742257009561058,0.7814983870776621,1.0
+tte_breakeven_max_vs_M65A,148.16348453364955,165.18257201795993,186.8870618041417,
+tte_breakeven_max_vs_LG,192.2937477689098,217.98314874651703,248.308166166952,
+P(TTE factor < breakeven)_6.5Ah_vs_M65A,,0.01,,
+P(TTE factor < breakeven)_6.5Ah_vs_LG,,0.05,,
+P(TTE factor < breakeven)_max_vs_M65A,,0.011,,
+P(TTE factor < breakeven)_max_vs_LG,,0.053,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:manuf_kWh_per_kWh,,-0.09709351309351309,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:grid_taiwan,,-0.017632433632433733,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:electrolyte_g_per_Ah,,0.053717309717309744,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:anode_line_share,,-0.04437400437400434,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:proxy_electrolyte_lci_factor,,-0.006635946635946664,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:yield_tte_from_tfe,,-0.13016413016412984,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:yield_tfe_from_hcfc22,,-0.06222738222738203,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:yield_hcfc22,,-0.007258975258975169,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:c_c4f8_kg_per_kg_hcfc22,,0.0008673008673009127,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:hfc23_kg_per_kg_hcfc22,,0.9638716838716846,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:feedstock_kgCO2e_per_kg.HF,,-0.010704826704826706,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:feedstock_kgCO2e_per_kg.CHCl3,,0.008198900198900152,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:feedstock_kgCO2e_per_kg.methanol,,-0.008573756573756511,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:energy_MJ_ng.hcfc22_per_kg,,-0.01281956481956479,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:energy_MJ_ng.pyrolysis_per_kg_tfe,,0.05751080151080146,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:energy_MJ_ng.synthesis_purification_per_kg_tte,,0.0027505707505707656,,
+spearman[ratio_AFLMB_6.5Ah_lhce_vs_M65A]:tte:electricity_kWh_per_kg_tte,,0.004070980070980102,,

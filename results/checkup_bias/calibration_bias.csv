@@ -1,0 +1,4 @@
+dataset,cu_per_year,note,expected_inflation[pooled (VTC5A B+C and 50E)],expected_inflation_2se[pooled (VTC5A B+C and 50E)],expected_inflation[VTC5A only (B+C)],expected_inflation_2se[VTC5A only (B+C)],expected_inflation[50E only (3 vs 3 cells per condition)],expected_inflation_2se[50E only (3 vs 3 cells per condition)],expected_inflation[VTC5A B-C marginal slope]
+ChemRxiv 2025 LG M50 (calibration of k_cal),2.236285714285714,RPTs at weeks 29/49/70 (+ week 3.5 at 25 C only); 0 RPT in the first 29 weeks,1.2222883795681991,1.174-1.271,1.2831520708155113,1.211-1.355,1.1425540496600348,1.111-1.174,1.1147845121102846
+WMG Kuzhiyil 2025 LG M50T (validation),,RPT interval not stated in the digitised source; only the final RPT (days 483-511) used,,,,,,,
+Stroebl 2024 Samsung 50E RPT cells (previous cross-cell check),5.82845744680851,CU + exCU between ET and AT,1.579352787059721,1.453-1.706,1.7379825329032466,1.550-1.926,1.3715402763636249,1.288-1.455,1.299164207915695

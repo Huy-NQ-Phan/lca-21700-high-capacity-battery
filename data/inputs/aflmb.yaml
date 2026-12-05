@@ -1,0 +1,213 @@
+# Prospective anode-free lithium-metal 21700 cell (AFLMB) — inputs. v2 2026-12-01 (cathode = M65A
+# cathode, carbonate electrolyte only, electrolyte 1.30-1.54 g/Ah); v1 values kept in comments where replaced.
+# Fixed on 2026-12-01 before any AFLMB result was computed; values are not tuned
+# afterwards. Every value is marked ASSUMPTION (with source) or SOURCE (taken directly from a paper).
+# Sources (files in data/raw/aflmb/ and data/raw/degen2023/, identified by content):
+# [VISTEC25]  Sangsanit et al. 2025, Nano Lett. 25:9047, doi 10.1021/acs.nanolett.5c01595 (+ SI, Table S2, S4)
+# [CHEMSCI26] Joraleechanchai et al. 2026, Chem. Sci. 17:8453, doi 10.1039/D6SC00025H (+ SI, Table S1)
+# [WEBER19]   Weber et al. 2019, Nat. Energy 4:683, doi 10.1038/s41560-019-0428-9 (+ SI)
+# [LOULI20]   Louli et al. 2020, Nat. Energy 5:693, doi 10.1038/s41560-020-0668-8 (+ SI)
+# [DEGEN23]   Degen et al. 2023, Nat. Energy 8:1284, doi 10.1038/s41560-023-01355-z (+ SI)
+# [MUHLE22]   Muhle et al. 2022, Atmos. Chem. Phys. 22:3371 (c-C4F8 from HCFC-22 pyrolysis)
+# [STANLEY20] Stanley et al. 2020, Nat. Commun. 11:397 (HFC-23 by-product rate of HCFC-22)
+# [RUST24]    Rust et al. 2024, Nature 633:96 (HFC-23 emission factor of an abated plant; abatement potential)
+
+design:
+  # Principle (fixed before results): the AFLMB uses the M65A high-energy design rules (molicel_m65a.yaml
+  # design_rules: porosity, AM volume fraction, Al foil) and the same can (same available stack volume and
+  # housing mass as the inverse-designed M65A). Only the anode-free-specific items come from the AF sources.
+  cathode_active: NMC90            # SOURCE [VISTEC25] LiNi0.90Co0.052Mn0.048O2 (WDXRF, SI Table S3); same supplier/material in [CHEMSCI26]
+  nmc90_formula: {Ni: 0.90, Co: 0.052, Mn: 0.048}
+  li2nio2_wt_frac_of_active: 0.10  # SOURCE [VISTEC25] 10 wt% Li2NiO2 in the active mass (NMC90 + Li2NiO2); [CHEMSCI26] uses NMC90 + Li2NiO2 (ref. 21 = VISTEC25)
+  q_rev_mAh_per_g_nmc90: 212.0     # SOURCE [CHEMSCI26] SI Table S1 "212 mAh/g of NMC"; [VISTEC25] 0.2C: 3284.6 mAh / (18.03 g x 0.952 x 0.9) = 212.6
+                                   # Net reversible capacity of the Li2NiO2-compensated anode-free cell; Li2NiO2 gives no reversible capacity.
+                                   # Caveat: measured to 4.3 V (M65A datasheet: 4.2 V).
+  ice_first_cycle: 0.8288          # SOURCE [VISTEC25] ICE 82.88 % with 10 % Li2NiO2 (used only for the plated-Li volume at top of charge)
+  nominal_voltage_V: 3.81          # SOURCE [VISTEC25] SI Table S4 (3.0-4.3 V); [LOULI20] SI Table 1: AF 3.9 V vs Li-ion 3.7 V
+  active_density_kg_m3: 4750      # ASSUMPTION = cell_design.DENSITY for NMC/NCA; Li2NiO2 density not reported in the sources
+  pos_am_wt_base: 0.96             # ASSUMPTION = M65A rule (sources: 0.952, used in the as-built variant)
+  areal_loading_coating_mg_cm2_per_side:   # cathode coating (active + binder + carbon), one side
+    base: m65a                     # same cathode electrode as the inverse-designed M65A
+                                   # (same coating mass per area, porosity, AM fraction); computed in aflmb.m65a_cathode_loading()
+    literature: 18.45              # SOURCE [CHEMSCI26] SI Table S1 (36.91 mg/cm2 double-sided); sensitivity only (v1 base)
+    low: 14.7                      # SOURCE [VISTEC25] SI Table S2 (29.3 mg/cm2 double-sided)
+    high: 23.0                     # SOURCE [CHEMSCI26] text: TTE-rich electrolyte impractical for high-loading electrodes (>23 mg/cm2)
+  t_cu_m: 6.8e-6                   # SOURCE [VISTEC25] and [CHEMSCI26] SI checklists (Chem. Sci. main text says 12 um: inconsistent; SI value used)
+  t_sep_m: 16.0e-6                 # SOURCE both: Al2O3-coated PP/PE/PP, 16 um
+  separator_areal_mass_g_m2: 9.0   # ASSUMPTION derived from [VISTEC25] Table S4 mass closure: jelly roll 25.44 g - coating 18.03 g
+                                   # - Al 2.32 g - Cu 3.92 g = 1.16 g over 2 x 111 x 5.8 cm2 -> 9.0 g/m2 (implemented via porosity with PE density)
+  plated_li_packing_factor: 1.0    # ASSUMPTION plated Li volume / dense Li volume. [CHEMSCI26] Table S5: free jelly roll expands 7.4 % in
+                                   # radius at first plating, consistent with near-dense columnar Li; [WEBER19]/[LOULI20]: densely packed columns.
+                                   # Range 1.0-1.5 in sensitivity.
+  li_density_g_cm3: 0.534
+  electrolyte_excess_free: 1.10    # same as M65A model: electrolyte up to 1.10 x pore volume needs no extra space
+  volume_rule: "discharged stack + plated Li at top of charge (Q/ICE) + electrolyte beyond 1.10 x pore volume <= M65A stack volume"
+  as_built:                        # 'VISTEC as built' sensitivity: lab-pilot electrode engineering of the 18650 sources
+    pos_am_wt: 0.952               # SOURCE both
+    electrode_density_g_cm3: 2.46  # SOURCE [CHEMSCI26] SI (apparent electrode density); [VISTEC25] 1.93
+    t_al_m: 14.0e-6                # SOURCE both
+  cells_18650_check:               # re-design check 
+    vistec25: {coating_g: 18.03, cathode_len_cm: 106, cathode_w_cm: 5.8, cu_len_cm: 111, cu_w_cm: 5.8,
+               electrolyte_g: 4.68, capacity_Ah_0p1C: 3.4073, capacity_Ah_0p2C: 3.2846, mass_g: 40.51,
+               wh_per_kg_reported: 320, density_g_cm3: 1.93}
+    chemsci26: {coating_g: 20.67, cathode_len_cm: 100, cathode_w_cm: 5.6, cu_len_cm: 105, cu_w_cm: 5.8,
+                electrolyte_g: 4.68, q_mAh_g_nmc_40pctTTE: 195.8, q_mAh_g_nmc_0pctTTE: 212.4,
+                wh_per_kg_reported: [278, 308], density_g_cm3: 2.46}
+    dims_mm: [18.0, 65.0]          # ASSUMPTION 18650 can (diameter, height) for scaling housing and stack volume from LG M50
+
+electrolyte:
+  amount_g_per_Ah:
+    base: 1.425                    # SOURCE [VISTEC25] 4.68 g / 3.2846 Ah (0.2C) in the anode-free 18650
+    low: 1.30                      # SOURCE [CHEMSCI26] 4.68 g / 3.6 Ah (1C definition)
+    high: 1.54                     # USER 2026-12-01: practical AFLMB 21700 electrolyte ~10 g -> 10 g / 6.5 Ah. Pouch/coin values
+                                   # ([WEBER19] ~2, [LOULI20] 2.6 g/Ah) not transferable to a 21700 (safety vent, cathode pore volume)
+  cases:                           # mass fractions of the electrolyte; component LCI mapping in src/lca21700/aflmb.py
+    base_dualsalt:                 # [WEBER19] 0.6 M LiDFOB + 0.6 M LiBF4 in FEC:DEC 1:2 (v/v)
+      # ASSUMPTION mass fractions from molarity: salt 142.5 g/L; solvent density (1.454 + 2 x 0.975)/3 = 1.135 g/mL;
+      # solvent volume = 1 L - 142.5 g / 1.8 g/mL (salt partial volume ASSUMPTION)
+      LiDFOB: 0.0727
+      LiBF4: 0.0474
+      FEC: 0.3759
+      DEC: 0.5040
+      lci_proxy: "salts -> GREET LiPF6 per kg; FEC -> GREET EC; DEC -> GREET DMC"
+    same_as_m65a:                  # M65A electrolyte composition and LCI (GREET LiPF6/EC/DMC 0.152/0.424/0.424), same g/Ah as base
+      LiPF6: 0.152
+      EC: 0.424
+      DMC: 0.424
+    high_lhce_tte:                 # NOT USED since v2 (carbonate base only; fluorinated case -> limitations). [CHEMSCI26] optimum 1.2 M LiPF6 in FEC:DEC:TTE 2:4:4 (v/v). NB: the VISTEC cells use LiPF6, not LiFSI.
+      # ASSUMPTION mass fractions: LiPF6 182.3 g/L (partial volume 2.84 g/mL); densities FEC 1.454, DEC 0.975, TTE 1.53 g/mL
+      LiPF6: 0.1309
+      FEC: 0.1955
+      DEC: 0.2622
+      TTE: 0.4114
+      lci_proxy: "LiPF6 -> GREET; FEC -> GREET EC; DEC -> GREET DMC; TTE bottom-up (tte_bottom_up)"
+
+tte_bottom_up:
+  # Route (ASSUMPTION, standard industrial chemistry): CHCl3 + 2 HF -> HCFC-22 + 2 HCl; 2 HCFC-22 -> TFE + 2 HCl (pyrolysis);
+  # TFE + CH3OH -> 2,2,3,3-tetrafluoropropanol (TFP); TFP + TFE -> TTE. Stoichiometry computed in code from molar masses.
+  # No credit for co-product HCl (conservative). Natural gas heat at the project's combustion factor (lci.NG_COMBUSTION_KGCO2_PER_MJ).
+  # low / base / high define the range of the high electrolyte case.
+  yield_tte_from_tfe: {low: 0.95, base: 0.85, high: 0.70}          # ASSUMPTION overall yield of the two addition steps
+  yield_tfe_from_hcfc22: {low: 0.96, base: 0.95, high: 0.90}       # [MUHLE22] citing Murphy 1997: TFE+HFP yield > 96 % with optimisation
+  yield_hcfc22: {low: 0.98, base: 0.95, high: 0.90}                # ASSUMPTION
+  c_c4f8_kg_per_kg_hcfc22: {low: 0.0003, base: 0.0031, high: 0.0031}  # SOURCE [MUHLE22] global EF 0.0031; low = co-destroyed (ASSUMPTION -90 %, [RUST24] shows co-destruction)
+  hfc23_kg_per_kg_hcfc22: {low: 0.0019, base: 0.012, high: 0.030}  # low SOURCE [RUST24] abated plant 0.19 %; base ASSUMPTION derived from [RUST24]:
+                                                                    # destruction can cut global HFC-23 by >= 84 % -> current global mean >= 0.19 %/0.16 = 1.2 %;
+                                                                    # high SOURCE [STANLEY20] by-product generation ~3 % (unabated)
+  gwp100: {c_C4F8: 10200, HFC_23: 14600}                            # IPCC AR6 (c-C4F8 value as cited in [MUHLE22])
+  feedstock_kgCO2e_per_kg:
+    HF: {low: 0.75, base: 0.75, high: 2.0}           # base: Thunder Said Energy HF cost/CO2 model (~0.75 t/t); high ASSUMPTION
+    CHCl3: {low: 2.0, base: 3.18, high: 4.5}         # ASSUMPTION proxy: chloromethane 3.18 (BAFA CO2-Faktoren v3.3, 2025)
+    methanol: {low: 0.7, base: 3.69, high: 3.69}     # base: coal-based methanol, China, 3.69 t CO2e/t (BIT cradle-to-gate study); low ~ natural gas route
+  energy_MJ_ng:
+    hcfc22_per_kg: {low: 1.0, base: 2.0, high: 4.0}  # ASSUMPTION
+    pyrolysis_per_kg_tfe: {low: 10.0, base: 15.0, high: 30.0}   # ASSUMPTION (steam-diluted pyrolysis 700-900 C)
+    synthesis_purification_per_kg_tte: {low: 10.0, base: 20.0, high: 40.0}  # ASSUMPTION (telomerisation, addition, distillation)
+  electricity_kWh_per_kg_tte: {low: 0.5, base: 1.0, high: 2.0}   # ASSUMPTION, at China grid 0.560 (grid.yaml)
+
+fec_bottom_up:                     # sensitivity only (base/high cases use the GREET EC proxy for FEC)
+  # ASSUMPTION route: EC + Cl2 -> chloroethylene carbonate + HCl; CEC + KF -> FEC + KCl; overall yield 0.80
+  overall_yield: 0.80
+  cl2_kWh_per_kg: 2.8              # ASSUMPTION chlor-alkali electricity, all allocated to Cl2 (conservative), China grid
+  kf_route: {HF_kg_per_kg_KF: 0.344, KOH_kg_per_kg_KF: 0.966}  # stoichiometric; KOH proxied by GREET NaOH
+  energy_MJ_ng_per_kg: 10.0        # ASSUMPTION
+
+manufacturing:
+  # Degen 2023 Table 1 (LIB column, per electrode area) implies: dry room 24.8 % (-7.4 % at -30 %; -16.1 % at -65 %),
+  # formation 23.1 % (-5.8 % at -25 %; -11.5 % at -50 %), electrode coating+drying 27.7 % (solved from the dry-coating and
+  # laser-drying rows: electric 2.3 %, gas 25.4 %; gas/electric = 11.0 = 825/75 kW in SI Table 1, check passed).
+  # Anode and cathode lines use identical machines (SI Table 1) -> anode coating+drying = 13.8 %. Other anode-line machines
+  # relative to the coater (P/Q in SI Table 1): calender 5.8 %, slitter 1.75 %, vacuum dryer 15.4 %, mixer ~1.7 %
+  # -> anode electrode line = 13.8 % x 1.247 = 17.2 % (base). Range 13.8 % (coating+drying only) to 20 % (ASSUMPTION).
+  anode_line_share: {low: 0.138, base: 0.172, high: 0.20}
+  # machines of one electrode line relative to the coater+dryer (Degen 2023 SI Table 1, as above); used to
+  # split each line into a coated-mass part (mixer, coater, dryer) and a coated-area part (calender, slitter, vacuum dryer)
+  line_machines_rel_coater: {coater_dryer: 1.0, mixer: 0.017, calender: 0.058, slitter: 0.0175, vacuum_dryer: 0.154}
+  line_machines_mass_scaled: [coater_dryer, mixer]
+  dry_room_share: 0.248
+  dry_room_minus60_factor: 1.73    # SOURCE [DEGEN23] Fig. 1: -60 C dew point dry room 173 % (Li-foil cells); AF sensitivity only
+  formation_unchanged: true        # ASSUMPTION: AF formation (C/10-C/40, 2 cycles in the sources) ~ same energy per kWh
+  area_correction_in_base: true    # base = area/mass + per-cell model (preliminary_assumptions.yaml manufacturing.model);
+                                   # was false (kWh/kWh independent of electrode area)
+                                   # (AF-6.5 loses the anode electrode line by its own area and mass)
+
+design_check_band_rel: 0.10        # 18650 re-design check passes if model Wh/kg is within +/- 10 % of the reported
+                                   # value (or of the reported range for chemsci26); Fig. S1 (b) band; was typed in run_aflmb.py
+
+use_and_ce_gate:
+  dcir_ohm_Ah: 0.184               # ASSUMPTION from [VISTEC25] Table S4: 54.14 mOhm after formation x 3.407 Ah (R x Q kept constant)
+  calendar_loss_pct_per_yr: [0, 2, 5]
+  ce_grid: [0.995, 0.996, 0.997, 0.998, 0.9985, 0.999, 0.9992, 0.9994, 0.9995, 0.9996, 0.9997, 0.9998, 0.9999]
+  literature_markers:              # implied mean CE = retention^(1/N) under the CE^N model (DERIVED, not measured CE)
+    vistec25: {retention: 0.80, cycles: 30, note: "18650, 0.5C/1C, 25 C"}
+    chemsci26: {retention: 0.80, cycles: 50, note: "18650, C/2 CCCV / 1C, 40 vol% TTE, 25 C"}
+    weber19: {retention: 0.80, cycles: 90, note: "pouch, 1.2 MPa, 40 C, 3.6-4.5 V"}
+    louli20: {retention: 0.80, cycles: 200, note: "pouch, optimised dual salt, 40 C"}
+
+monte_carlo:                       # AFLMB-specific inputs (uniform unless stated); shared inputs from scripts/run_montecarlo.py RANGES
+  n: 1000
+  seed: 7
+  electrolyte_g_per_Ah: [1.30, 1.54]
+  # loading not sampled since v2: cathode = M65A cathode (shared design)
+  anode_line_share: [0.138, 0.20]
+  proxy_electrolyte_lci_factor: [0.8, 1.5]   # ASSUMPTION multiplier on proxy electrolyte LCI (base and same-as-M65A cases)
+  tte: triangular(low, base, high) on every tte_bottom_up parameter
+  shared: [manuf_kWh_per_kWh, grid_taiwan, graphite_kgCO2e_per_kg, m65a_siox_frac]
+
+# =====================================================================================================================
+# v3 additions (2026-12-01,  after approval of v2). Written BEFORE any v3 result was computed.
+# Base case unchanged (carbonate dual-salt). New blocks are used for sensitivities only.
+# [RUST24] Rust et al. 2024, Nature 633:96, doi 10.1038/s41586-024-07833-y: HCFC-22/fluoropolymer plant (NL) with waste-gas
+# destruction; inferred HFC-23/HCFC-22 emission factor 0.19 % (0.13-0.24 %); co-destruction of PFC-318 (c-C4F8) reported.
+# [LOULI20] SI Table 1: same NMC532 positive electrode, average voltage 3.9 V anode-free vs 3.7 V Li-ion (graphite).
+# =====================================================================================================================
+v3:
+  lhce_case: high_lhce_tte         # [CHEMSCI26] 1.2 M LiPF6 in FEC:DEC:TTE 2:4:4 (v/v); composition as in electrolyte.cases.high_lhce_tte
+  lhce_amount_g_per_Ah: same_as_base   # ASSUMPTION same g/Ah as the carbonate case ([CHEMSCI26] 18650 cells use 4.68 g, same as [VISTEC25])
+  lhce_capacity_penalty:           # sensitivity only: [CHEMSCI26] 195.8 mAh/g NMC at 40 vol% TTE vs 212.4 at 0 % (same 18650 cell)
+    q_mAh_g_nmc: 195.8             # base LHCE case keeps 212 mAh/g (electrolyte swap only, isolates the carbon effect)
+  tte_abated:                      # 'abated' TTE case: HCFC-22 made in a plant with HFC-23 thermal destruction; other parameters = base
+    hfc23_kg_per_kg_hcfc22: {base: 0.0019, low: 0.0013, high: 0.0024}   # SOURCE [RUST24] 0.19 % (0.13-0.24 %)
+    c_c4f8_kg_per_kg_hcfc22: 0.0003    # ASSUMPTION co-destroyed (-90 % vs [MUHLE22] 0.0031); [RUST24] reports PFC-318 co-destruction
+  mc_tte_seed: 8                   # second RNG for TTE draws (base draws unchanged: seed 7, same order as v2)
+  mc_tte_distribution: "triangular(min(low,high), base, max(low,high)) per tte_bottom_up parameter; abated: hfc23 uniform(0.0013, 0.0024)"
+  two_gates:
+    ce_range: [0.995, 0.9999]      # CE 99.5-99.99 %
+    ce_step: 0.00005
+    electrolyte_range_kgCO2e_per_kg: from carbonate base to LHCE high (computed), 60 points
+    calendar_loss_pct_per_yr: [0, 2]
+    basis: g CO2e per kWh delivered (ce_life model of v2), AFLMB 6.5 Ah base design
+    literature_electrolyte:        # electrolyte class of each literature marker (for its y position)
+      vistec25: carbonate          # 1.2 M LiPF6 EC:DEC:EMC:FEC (VISTEC25 SI checklist) -> carbonate base value
+      chemsci26: lhce_base         # 40 vol% TTE (2:4:4)
+      weber19: carbonate           # dual salt FEC:DEC
+      louli20: carbonate           # dual salt FEC:DEC
+    literature_labels:             # figure labels; used by run_aflmb_v3.py and run_crc_references.py
+      weber19: "Weber et al. 2019"
+      louli20: "Louli et al. 2020"
+      vistec25: "Sangsanit et al. 2025 (VISTEC, Nano Lett. 25:9047)"
+      chemsci26: "Joraleechanchai et al. 2026 (Chem. Sci.)"
+  nca_variant:                     # AFLMB-NCA: the M65A positive electrode unchanged (NCA AM, inactive, Al foil, coated area), anode removed
+    capacity_Ah: 6.5               # ASSUMPTION same capacity as M65A (Li inventory loss compensated outside the BOM; isolates anode removal)
+    voltage_offset_V: 0.2          # SOURCE [LOULI20] SI Table 1 (3.9 vs 3.7 V, same cathode) -> 3.6 + 0.2 = 3.8 V. ASSUMPTION: offset transferable to NCA
+    prelith_li2nio2_sensitivity: 0.10   # sensitivity: add 10 wt% Li2NiO2 of active mass (as in [VISTEC25]), capacity unchanged
+    electrolyte: base_dualsalt     # same electrolyte case and g/Ah as the AFLMB base
+    cu_sep_housing: aflmb_rules    # Cu 6.8 um and separator 9 g/m2 on the M65A foil area; same can
+  waterfall:
+    steps: [cathode chemistry, anode removal, voltage, manufacturing energy, electrolyte, Cu+separator+housing+pack]
+    # Each step switches one group of per-cell quantities from M65A to AFLMB (6.5 Ah, base). Pack share per cell is switched
+    # as a quantity in the last step (not recomputed from mass). Fixed order as listed + Shapley values (2^6 subsets).
+    # 'cathode chemistry' = cathode AM (NCA -> NMC90), Li2NiO2, cathode inactive, Al foil.
+    # 'anode removal' = graphite, SiOx, anode inactive. 'voltage' = 3.6 -> 3.81 V (energy denominator).
+  headline:
+    graphite_factors_kgCO2e_per_kg: {argonne2025: 29.7, greet2024: 8.9}   # scenarios.yaml
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  degen2023: "Degen et al. (2023). Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells. Nature Energy 8, 1284-1295. doi:10.1038/s41560-023-01355-z"
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  joraleechanchai2026: "Joraleechanchai et al. (2026). Solvation-driven interphase engineering and mechanical failure pathways in large-scale anode-free lithium metal batteries. Chemical Science 17, 8453-8471. doi:10.1039/d6sc00025h"
+  louli2020: "Louli et al. (2020). Diagnosing and correcting anode-free cell failure via electrolyte and morphological analysis. Nature Energy 5, 693-702. doi:10.1038/s41560-020-0668-8"
+  rust2024: "Rust et al. (2024). Effective realization of abatement measures can reduce HFC-23 emissions. Nature 633, 96-100. doi:10.1038/s41586-024-07833-y"
+  sangsanit2025: "Sangsanit et al. (2025). Stable Solid Electrolyte Interphase in Cylindrical Anode-Free Li-Metal NMC90 Batteries with Li$_2$NiO$_2$ Prelithiation and Fluorine-Rich Electrolytes for High Energy Density. Nano Letters 25, 9047-9053. doi:10.1021/acs.nanolett.5c01595"
+  weber2019: "Weber et al. (2019). Long cycle life and dendrite-free lithium morphology in anode-free lithium pouch cells enabled by a dual-salt liquid electrolyte. Nature Energy 4, 683-689. doi:10.1038/s41560-019-0428-9"

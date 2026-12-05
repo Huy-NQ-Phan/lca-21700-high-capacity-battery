@@ -1,0 +1,32 @@
+# Samsung SDI INR21700-50E — extension cell (high-energy 21700, ~2018 generation)
+# Datasheet values via retailer copies of the Samsung specification (18650batterystore.com; CALCE spec review).
+name: Samsung INR21700-50E
+role: extension
+manufacturing_site: Korea / Malaysia (Korea grid used)
+datasheet:
+  capacity_Ah: 5.0                 # 5000 mAh class; minimum 4.9 Ah
+  capacity_min_Ah: 4.9
+  energy_Wh: 18.0                  # 5.0 Ah x 3.6 V
+  nominal_voltage_V: 3.6
+  charge_voltage_V: 4.2
+  discharge_cutoff_V: 2.5
+  mass_kg: 0.069                   # max
+  diameter_mm: 21.25               # max
+  height_mm: 70.80                 # max
+chemistry:                         # ASSUMPTION: Samsung high-energy 21700 = NCA + graphite/SiOx
+  cathode: NCA
+  anode: graphite_SiOx
+  anode_SiOx_frac_of_AM_design: null     # inferred by mass closure
+design_rules:                      # same high-energy rules as the M65A (see molicel_m65a.yaml)
+  q_cat_mAh_g: 210.0
+  t_cu_m: 6.0e-6
+  t_al_m: 10.0e-6
+  t_sep_m: 9.0e-6
+  porosity_pos: 0.20
+  porosity_neg: 0.22
+  am_vol_frac_pos: 0.76
+  am_vol_frac_neg: 0.72
+
+# Sources of the externally sourced values in this file.
+citations:
+  samsung_50e_spec: "Datasheet values via retailer copies of the Samsung specification (18650batterystore.com; CALCE spec review)."

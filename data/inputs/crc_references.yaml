@@ -1,0 +1,123 @@
+# Inputs (generality of the map and of CRC). Fixed on 2026-12-01 before any
+# result was computed; not tuned afterwards. SOURCE = value printed in the cited paper; ASSUMPTION = our choice.
+
+crc:
+  min_rel_energy_change: 0.10      # CRC reported only when |dE| >= 10 %
+                                   # (was 0.05 earlier; no CRC value changes, all defined ones have |dE| >= 12 %)
+
+# --------------------------------------------------------------------------------------------- E1 literature AF cells
+literature_cells:
+  common:
+    electrolyte_lci: base_dualsalt  # carbonate dual-salt LCI for all cells; LHCE only in Limitations
+    plant_grid: taiwan             # same as results/aflmb/map.csv (M65A site grid)
+    manufacturing: aflmb           # ASSUMPTION: produced at industrial scale like our AFLMB (af.manufacturing_energy), not lab energy
+    energy_basis_for_crc: wh_per_kg  # ASSUMPTION: formats differ (pouch / 18650 / 21700), so CRC vs LG uses specific energy;
+                                     # 21700 cells also reported on the per-cell basis of crc.csv
+  vistec25:                        # Sangsanit et al. 2025, Nano Lett. 25:9047 (SI). 18650, as-built re-design of (design_checks_18650.csv)
+    format: "18650"
+    cathode: NMC90 + 10 wt% Li2NiO2
+    actual_electrolyte: "1.2 M LiPF6 in EC:DEC:EMC:FEC 1:1:1:1.3 (v/v) (SI checklist)"   # SOURCE
+    capacity: 0.2C                 # same as the v2 check (3.2846 Ah)
+    ce_marker: vistec25
+  chemsci26:                       # Joraleechanchai et al. 2026, Chem. Sci. 17:8453 (+SI). 18650
+    format: "18650"
+    cathode: NMC90 + Li2NiO2
+    actual_electrolyte: "1.2 M LiPF6 in FEC:DEC:TTE 2:4:4 (v/v), LHCE (main text, Fig. 3)"  # SOURCE
+    capacity: 40 vol% TTE, 195.8 mAh/g NMC (as in the v2 check)
+    ce_marker: chemsci26
+  louli20:                         # Louli et al. 2020, Nat. Energy 5:693; Methods + SI Table 1
+    format: pouch 403025 (Li-FUN, wound)        # SOURCE (Methods: 230 mAh pouch cells, Li-FUN Technology)
+    cathode: NMC532 single crystal               # SOURCE
+    actual_electrolyte: "0.6 M LiDFOB + 0.6 M LiBF4 in FEC:DEC 1:2 (v/v), 0.5 ml (~2.6 g/Ah)"  # SOURCE (Methods)
+    positive_area_cm2_total: 86.58               # SOURCE (Methods, both sides)
+    loading_mg_cm2_per_side: 15.7                # SOURCE (SI Table 1)
+    t_al_um: 13                                  # SOURCE (SI Table 1)
+    t_cu_um: 8                                   # SOURCE (SI Table 1)
+    stack_mass_mg_cm2: 43.82                     # SOURCE (SI Table 1; per projected stack area = total positive area / 2)
+    stack_energy_Wh: 0.89                        # SOURCE (SI Table 1)
+    voltage_V: 3.9                               # SOURCE (SI Table 1)
+    electrolyte_g_per_Ah: 2.6                    # SOURCE (Methods)
+    pos_am_wt: 0.96                              # ASSUMPTION = M65A / AFLMB rule (not reported)
+    cathode_lci: NMC622                          # ASSUMPTION: GREET NMC622 recipe as proxy for NMC532 (no NMC532 recipe kept;
+                                                 # GREET 2024 LCI gives NMC532 the same process energy as NMC622); sensitivity: NMC811
+    separator: remainder of the stack mass       # DERIVED: stack - coating - Al - Cu
+    ce_marker: louli20
+  weber19:                         # Weber et al. 2019, Nat. Energy 4:683, doi 10.1038/s41560-019-0428-9
+                                   # main paper = data/raw/aflmb/45a67582-d85b-4d2b-b603-dda888b3d9fb.pdf (Methods); v2 of
+    format: pouch 403025 (Li-Fun Technology, Methods)               # SOURCE
+    cathode: NMC532 single crystal                                  # SOURCE (Methods)
+    actual_electrolyte: "0.6 M LiDFOB + 0.6 M LiBF4 in FEC:DEC 1:2 (v/v), 0.5 ml (~0.55 g)"   # SOURCE (Methods, Fig. 1)
+    loading_mg_cm2_per_side: 16.0                                   # SOURCE (Methods: 94 % active, 16 mg/cm2, 3.5 g/cm3)
+    pos_am_wt: 0.94                                                 # SOURCE (Methods)
+    areal_capacity_mAh_cm2: 2.4                                     # SOURCE (Methods, 3.6-4.5 V, C/2)
+    capacity_Ah: 0.250                                              # SOURCE (Methods: total pouch cell capacity about 250 mAh)
+    electrolyte_g: 0.55                                             # SOURCE (Methods)
+    # positive area = capacity / areal capacity = 104.2 cm2 (both sides), DERIVED
+    voltage_V: 3.9                 # ASSUMPTION: not printed; = Louli 2020 SI Table 1 (same NMC532 anode-free cell, 3.6-4.5 V)
+    t_al_um: 13                    # ASSUMPTION = Louli 2020 SI Table 1 (same Li-Fun 403025 cell family); not printed in Weber
+    t_cu_um: 8                     # ASSUMPTION = Louli 2020 SI Table 1
+    separator_g_per_m2: louli20    # ASSUMPTION = separator areal mass derived for Louli 2020 (stack remainder, 8.7 g/m2)
+    cathode_lci: NMC622            # ASSUMPTION as for Louli
+    ce_marker: weber19
+  pouch_housing:                   # ASSUMPTION for both pouch cells (403025: 4.0 x 30 x 25 mm)
+    laminate_g_per_m2: 180         # DERIVED from a 153-155 um Al laminate spec (TOB-153: nylon 25 um, Al 40 um, PP 40 um, adhesives
+                                   # 6-8 g/m2): 1.14x25 + 2.70x40 + 0.90x40 + 7 = 179.5 g/m2
+    envelope_area_factor: 2.0      # ASSUMPTION: laminate area = 2 x outer surface of the 403025 body (seals, flaps, forming)
+    tabs_g: 0.10                   # ASSUMPTION Al + Ni tabs with sealant
+    range_g: [0.5, 1.0]            # sensitivity on total pouch + tabs mass
+    laminate_mass_shares: {aluminum: 0.60, polymer: 0.40}   # DERIVED from the same spec: Al 108 of 179.5 g/m2; nylon + PP +
+                                   # adhesives -> GREET polypropylene (ASSUMPTION); tabs counted with the laminate (ASSUMPTION)
+
+# --------------------------------------------------------------------------------------------- E2 external LCAs (printed values only)
+external:
+  ees2025:
+    ref: "Voss et al., Energy Environ. Sci. 2025, 18, 8104-8129, doi 10.1039/D5EE00415B (Lux group, Muenster / Fraunhofer FFB)"
+    cells_energy_source: "Table 3 (prismatic, HC-basic): nominal energy Wh/cell and specific energy Wh/kg"
+    cf_source: "Section 4.2.1 text (cradle-to-gate kg CO2-eq/kWh, HC-basic, prismatic)"
+    reference_cell: LFP/graphite (75 % SGr / 25 % NGr blend)   # the paper's own benchmark
+    cells:   # name: [Wh per cell, Wh/kg, kg CO2e/kWh]; null = not printed
+      "LFP/graphite (blend 75/25)": [383.4, 176.6, 71.2]
+      "LFP/SGr": [383.4, 176.6, 76.1]           # same energy assumed (Table 3 lists one LFP/graphite cell) -> reference sensitivity only
+      "LFP/NGr": [383.4, 176.6, 56.5]
+      "P2/O3-NMMT": [283.5, 147.1, 83.6]
+      "O3-ZNMT": [317.0, 166.2, 71.6]
+      "NVPF": [278.5, 152.2, 97.3]
+      "NFPP": [235.6, 126.0, 73.4]
+      "Mn-PBA": [229.7, 142.2, 75.8]
+      "O3-NFM111": [309.6, 160.5, null]         # CF only in Fig. 5 -> excluded
+      "Fe-PBA": [209.5, 129.2, null]            # CF only in Fig. 5 -> excluded
+  peters2021_as_quoted_in_ees2025:
+    ref: "Peters et al. 2021 (ref. 30 of EES 2025), values as quoted in Voss et al. 2025 Section 2 text (review of SIB LCA studies); secondary source"
+    reference_cell: LFP/graphite
+    cells:   # name: [Wh/kg, kg CO2e/kWh]
+      "LFP/graphite": [197, 49.6]
+      "NMC622/graphite": [272, 44.8]
+      "NMMT (HC)": [171.9, 50.6]
+      "NaMM (HC)": [157.1, 52.3]
+      "Na-NMC111 (HC)": [136.3, 86.7]
+      "Fe-PBA (HC)": [124.1, 87.0]
+      "Na4MnV(PO4)3 (HC)": [152.5, 89.7]
+  design_matters2026:
+    ref: "Kaiser et al. 2026, Adv. Energy Mater. 16:e05532, doi 10.1002/aenm.202505532"
+    status: "not usable from printed values: Table 1 prints energy and Wh/kg of the basis cells, but GWP per cell is only in
+             Fig. 3a / 5a; the text prints only extremes (64 vCSi, 196 LTO1; NCA permutation 59, about 10 below the basis cell)
+             without the matching energies. Needs digitisation."
+    printed_pairs: {}
+  pushpendra2026_kit:
+    ref: "Pushpendra et al. 2026, J. Energy Storage 161:121887 (KIT/HIU)"
+    status: "Fig. 9 varies specific energy by linear scaling of the same cell (stated in Section 4.2.4) -> CF x specific energy is
+             constant by construction, so CRC equals the neutral value exactly; no independent pair. Printed points differ in
+             graphite share (93 at 225.2 Wh/kg, 50 % NGr; 135 at 176.6 Wh/kg, 25 % NGr) -> confounded, not used."
+    printed_points: {"NMC622 baseline 50 % NGr": [225.2, 93.0], "NMC622 at 176.6 Wh/kg, 25 % NGr": [176.6, 135.0]}
+
+# --------------------------------------------------------------------------------------------- E4 reference cells
+reference_cells: ["LG M50 (teardown)", "M65A (HE rules, base)", "LG M58T (HE rules)"]
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."
+  joraleechanchai2026: "Joraleechanchai et al. (2026). Solvation-driven interphase engineering and mechanical failure pathways in large-scale anode-free lithium metal batteries. Chemical Science 17, 8453-8471. doi:10.1039/d6sc00025h"
+  louli2020: "Louli et al. (2020). Diagnosing and correcting anode-free cell failure via electrolyte and morphological analysis. Nature Energy 5, 693-702. doi:10.1038/s41560-020-0668-8"
+  pushpendra2026: "Pushpendra et al. (2026). Assessing the critical role of graphite in the carbon footprint of lithium-ion battery production. Journal of Energy Storage 161, 121887. doi:10.1016/j.est.2026.121887"
+  sangsanit2025: "Sangsanit et al. (2025). Stable Solid Electrolyte Interphase in Cylindrical Anode-Free Li-Metal NMC90 Batteries with Li$_2$NiO$_2$ Prelithiation and Fluorine-Rich Electrolytes for High Energy Density. Nano Letters 25, 9047-9053. doi:10.1021/acs.nanolett.5c01595"
+  weber2019: "Weber et al. (2019). Long cycle life and dendrite-free lithium morphology in anode-free lithium pouch cells enabled by a dual-salt liquid electrolyte. Nature Energy 4, 683-689. doi:10.1038/s41560-019-0428-9"

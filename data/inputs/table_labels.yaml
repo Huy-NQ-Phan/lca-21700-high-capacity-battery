@@ -1,0 +1,7 @@
+# Short display labels for generated SI tables (writing step 16, 2026-12-04). Full strings stay in the source files
+# (aflmb.yaml literature_markers.note, results/aflmb/map_literature.csv actual_electrolyte) and go to the table note.
+published_af:                         # Table S6 (tableS_published_af)
+  vistec25:  {conditions: "0.5C/1C, 25 C",            electrolyte: "LiPF6, EC:DEC:EMC:FEC"}
+  chemsci26: {conditions: "C/2 CCCV/1C, 25 C",        electrolyte: "LiPF6, FEC:DEC:TTE (LHCE)"}
+  louli20:   {conditions: "40 C",                     electrolyte: "LiDFOB + LiBF4, FEC:DEC"}
+  weber19:   {conditions: "1.2 MPa, 40 C, 3.6-4.5 V", electrolyte: "LiDFOB + LiBF4, FEC:DEC"}

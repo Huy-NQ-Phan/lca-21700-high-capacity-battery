@@ -1,0 +1,12 @@
+# Cathode active-material stoichiometry Li(Ni_a Co_b Mn_c Al_d)O2 for the content-based mineral-resource indicator (ADP),
+#. Element mass shares are computed from these formulas with standard atomic weights
+# (lca21700.aflmb.cathode_element_shares); no shares are typed. Precedence for a cell:
+# 1. chemistry.cathode_formula in the cell yaml (measured composition), e.g. LG M50 (teardown);
+# 2. the default for its cathode type below (composition of the GREET precursor in cathode_recipes.yaml);
+# 3. NMC90: data/inputs/aflmb.yaml design.nmc90_formula (VISTEC25 WDXRF).
+NMC811: {Ni: 0.80, Co: 0.10, Mn: 0.10}   # GREET precursor Ni0.8Co0.1Mn0.1(OH)2
+NCA: {Ni: 0.80, Co: 0.15, Al: 0.05}      # GREET precursor Ni0.8Co0.15Al0.05(OH)2
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  greet2024: "Argonne National Laboratory (2024). R&D GREET Battery Module 2024. https://greet.anl.gov."

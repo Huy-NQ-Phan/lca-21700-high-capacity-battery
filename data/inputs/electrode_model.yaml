@@ -1,0 +1,23 @@
+# Electrode-model constants that the
+# capacity and the first-cycle lithium balance depend on. Read by src/lca21700/cell_design.py at import.
+specific_capacity_mAh_g:              # reversible, practical (4.2 V / 2.5 V window)
+  NMC811: 204.0                       # Chen et al. 2020 (LG M50): rated 4.87 mAh/cm2 over the positive area / AM loading
+                                      # (24.69 mg/cm2 x 0.96) = 205 mAh/g; 204 reproduces the rated 5.0 Ah with the teardown
+                                      # geometry (parameter set S1 of the electrode-model diagnostic). Was 200 (ASSUMPTION).
+  NCA: 200.0                          # ASSUMPTION (unchanged); Si-6.5 uses its own q_cat (cells/molicel_m65a.yaml design_rules)
+  graphite: 350.0                     # Lain et al. 2025, SusMat 45:e01609, Table S.1
+  SiOx: 1500.0                        # Lain et al. 2025, Table S.1 (silicon monoxide)
+  SiC: 1800.0                         # Si-C composite, ~50 wt% Si (SCC55-type), ASSUMPTION
+first_cycle_loss:                     # fraction of the first-charge capacity lost in formation
+  graphite: 0.06                      # Lain et al. 2025, Table S.1 (6 %); was 0.08
+  SiOx: 0.35                          # Lain et al. 2025, Table S.1 (silicon monoxide, non-prelithiated)
+  SiC: 0.12                           # Si-C composite FCE ~88 %, ASSUMPTION
+cathode_first_cycle_loss: 0.11        # NMC811 / high-Ni first-cycle efficiency ~89 % (typical 85-90 %). Lain et al. 2025:
+                                      # "if the anode FCL is larger than the cathode FCL, then active lithium will be
+                                      # consumed" -> lithium loss of the cell = max(0, anode FCL - cathode FCL).
+                                      # previously the cathode FCL was implicitly equal to the graphite FCL (8 %).
+
+# Sources of the externally sourced values in this file (full references; keys as in the paper).
+citations:
+  chen2020: "Chen et al. (2020). Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models. Journal of The Electrochemical Society 167, 080534. doi:10.1149/1945-7111/ab9050"
+  lain2025: "Lain et al. (2025). A comparative life cycle assessment of different lithium ion anode manufacturing routes based on graphite and/or silicon. Sustainable Materials and Technologies 45, e01609. doi:10.1016/j.susmat.2025.e01609"
